@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BarChart3, Bell, CalendarDays, Gem, LayoutDashboard, LogOut, Menu, Package, Search, Settings, Users, X } from "lucide-react";
 import "./AdminPage.css";
 
-const API = "http://localhost:4001/api";
+const API = "/api";
 
 export default function AdminPage() {
   const [summary, setSummary] = useState(null);
