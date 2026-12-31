@@ -26,7 +26,7 @@ export default function SiteFooter() {
     <footer className="hw-site-footer">
       <div className="hw-footer-shell">
         <div className="hw-footer-brandbar">
-          <Link to="/" aria-label="Harry Winston home">HARRY WINSTON</Link>
+          <Link to="/" aria-label="The Jewel by Ajay home">THE JEWEL BY AJAY</Link>
           <img className="hw-ajay-logo" src="/jewel-by-ajay-logo.png" alt="The Jewel by Ajay" />
         </div>
 
@@ -56,7 +56,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="hw-footer-bottom">
-          <span>Harry Winston, Inc. 2026</span>
+          <span>The Jewel by Ajay</span>
           <span>ICP number 沪ICP备17030601号-1</span>
         </div>
       </div>

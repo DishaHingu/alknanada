@@ -58,7 +58,7 @@ function RequestForm({ type }) {
       <label>Preferred salon city<select name="city" value={form.city} onChange={update}><option>New York</option><option>Beverly Hills</option><option>London</option><option>Paris</option><option>Geneva</option><option>Tokyo</option><option>Singapore</option></select></label>
       <button className="hw-button" disabled={busy}>{busy ? "Sending…" : type === "assistance" ? "Send request" : "Request an appointment"} <ArrowRight size={15} /></button>
       {status && <p className="hw-form-status" role="status">{status}</p>}
-      <small>Submitting this form sends a local demo request to the project backend.</small>
+      <small>Submitting this form securely saves your request to our database.</small>
     </form>
   </section>;
 }

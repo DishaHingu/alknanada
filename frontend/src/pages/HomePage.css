@@ -3,6 +3,8 @@
 .hw-hero {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: none;
   height: auto;
   aspect-ratio: 1600 / 600;
   background: #061a35;
@@ -52,7 +54,6 @@
   z-index: 1;
 }
 
-.hw-hero:has(img[src*="bracelet-hero-banner"]) .hw-hero-veil { background: linear-gradient(90deg, rgba(239,247,255,.08), transparent 65%), linear-gradient(0deg, rgba(255,255,255,.05), transparent 38%); }
 .hw-hero-copy { color: #fff; }
 .hw-hero-copy .eyebrow { color: #e0d1ab; }
 .hw-hero-copy p { color: #fff; }

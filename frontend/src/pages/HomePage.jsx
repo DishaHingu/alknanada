@@ -6,11 +6,10 @@ import { assets, campaigns as localCampaigns, products } from "../data/site.js";
 import NewsletterSignup from "../components/NewsletterSignup.jsx";
 
 const featured = products.find(item => item.slug === "endless-love-necklace");
-const bannerSlugs = ["art-of-giving", "enduring-romance", "wondrous-timepieces"];
 const diamondBanners = [
-  { slug: "ring-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Signature of Love", description: "Discover a timeless diamond ring, crafted to celebrate your most meaningful moments.", cta: "Shop Rings", href: "/fine-jewelry", image: "/ring-hero-banner.png" },
-  { slug: "necklace-collection", eyebrow: "THE JEWEL BY AJAY", title: "Designed to Shine", description: "Discover timeless necklaces crafted for every celebration.", cta: "Shop Necklaces", href: "/fine-jewelry", image: "/necklace-hero-banner.png" },
-  { slug: "bracelet-collection", eyebrow: "THE JEWEL BY AJAY", title: "The Art of the Bracelet", description: "A timeless diamond bracelet, designed to make every moment shine.", cta: "Shop Bracelets", href: "/fine-jewelry", image: "/bracelet-hero-banner.png" }
+  { slug: "ring-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Signature of Love", description: "Discover a timeless diamond ring, crafted to celebrate your most meaningful moments.", cta: "Shop Rings", href: "/fine-jewelry", image: "/ring-hero-banner.png", imagePosition: "right center" },
+  { slug: "necklace-collection", eyebrow: "THE JEWEL BY AJAY", title: "Designed to Shine", description: "Discover timeless necklaces crafted for every celebration.", cta: "Shop Necklaces", href: "/fine-jewelry", image: "/necklace-hero-banner.png", imagePosition: "center center" },
+  { slug: "blue-diamond-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Brilliance in Blue", description: "Discover luminous blue diamonds, chosen to make every moment unforgettable.", cta: "Explore Fine Jewelry", href: "/fine-jewelry", image: "/blue-diamond.png", imagePosition: "right center" }
 ];
 
 export default function HomePage() {
@@ -18,7 +17,20 @@ export default function HomePage() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    // Hero banners are intentionally jewellery-focused for this storefront.
+    let current = true;
+    fetch("/api/banners")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load homepage banners.");
+        return response.json();
+      })
+      .then((data) => {
+        if (current && data.items?.length) {
+          setSlides(data.items);
+          setActive(0);
+        }
+      })
+      .catch((error) => console.error(error));
+    return () => { current = false; };
   }, []);
 
   useEffect(() => {
@@ -29,19 +41,19 @@ export default function HomePage() {
   const slide = slides[active] || diamondBanners[0];
   const move = (step) => setActive((current) => (current + step + slides.length) % slides.length);
   const featureCards = ["enduring-romance", "wondrous-timepieces"]
-    .map((slug) => slides.find((item) => item.slug === slug))
+    .map((slug) => localCampaigns.find((item) => item.slug === slug))
     .filter(Boolean);
   const wideFeatures = ["season-to-celebrate", "rare-jewels"]
-    .map((slug) => slides.find((item) => item.slug === slug) || localCampaigns.find((item) => item.slug === slug))
+    .map((slug) => localCampaigns.find((item) => item.slug === slug))
     .filter(Boolean);
 
   return <div className="home-page">
-    <section className="hw-hero" aria-label="Harry Winston featured campaigns">
+    <section className="hw-hero" aria-label="The Jewel by Ajay featured collections">
       {slides.map((item, index) => <div key={item.slug || item.title} className={"hw-hero-slide" + (index === active ? " is-active" : "")} aria-hidden={index !== active}>
-        <img src={item.image} alt="" />
+        <img src={item.image} alt="" style={{ objectPosition: item.imagePosition || "center center" }} />
       </div>)}
       <div className="hw-hero-veil" />
-      <div className="hw-hero-copy"><span className="eyebrow">{slide.eyebrow}</span><h1>{slide.title}</h1><p>{slide.description}</p><Link className="hw-link-light" to={slide.href || "/high-jewelry"}>{slide.action || "Discover"} <ArrowUpRight size={15} /></Link></div>
+      <div className="hw-hero-copy"><span className="eyebrow">{slide.eyebrow}</span><h1>{slide.title}</h1><p>{slide.description}</p><Link className="hw-link-light" to={slide.href || "/high-jewelry"}>{slide.cta || slide.action || "Discover"} <ArrowUpRight size={15} /></Link></div>
       <div className="hw-hero-controls"><button aria-label="Previous campaign" onClick={() => move(-1)}><ArrowLeft size={16} /></button><div>{slides.map((item, index) => <button aria-label={"Show campaign " + (index + 1)} key={item.slug || item.title} onClick={() => setActive(index)} className={index === active ? "selected" : ""} />)}</div><button aria-label="Next campaign" onClick={() => move(1)}><ArrowRight size={16} /></button></div>
       <Link className="hero-scroll" to="/the-house">Discover the House <span>↓</span></Link>
     </section>
@@ -90,11 +102,11 @@ export default function HomePage() {
     </section>)}
 
     <section className="home-salon-visit">
-      <div className="home-salon-visit-image"><img src={assets.salon} alt="Harry Winston salon interior" loading="lazy" /></div>
+      <div className="home-salon-visit-image"><img src={assets.salon} alt="Luxury jewellery showroom interior" loading="lazy" /></div>
       <div className="home-salon-visit-copy">
-        <h2>Find My Harry Winston</h2>
-        <p>We look forward to welcoming you to the extraordinary world of Harry Winston, where our legacy becomes yours.</p>
-        <Link to="/salon-locator">Find a Salon</Link>
+        <h2>Discover The Jewel by Ajay</h2>
+        <p>Explore timeless diamond jewellery, thoughtfully selected for your most meaningful moments.</p>
+        <Link to="/fine-jewelry">Explore Fine Jewellery</Link>
       </div>
     </section>
 

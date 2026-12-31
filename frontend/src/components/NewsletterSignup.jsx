@@ -19,7 +19,7 @@ export default function NewsletterSignup() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Please check your email address.");
-      setStatus(result.message || "Thank you for subscribing.");
+      setStatus(result.message || "Thank you for subscribing to The Jewel by Ajay.");
       setEmail("");
     } catch (error) {
       setStatus(error.message || "We could not connect just now. Please try again.");

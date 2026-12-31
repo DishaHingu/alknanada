@@ -31,7 +31,7 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     const name = pathname === "/" ? "Home" : pathname.split("/").filter(Boolean).at(-1).replaceAll("-", " ");
-    document.title = `${name.replace(/\b\w/g, (letter) => letter.toUpperCase())} | Harry Winston`;
+    document.title = `${name.replace(/\b\w/g, (letter) => letter.toUpperCase())} | The Jewel by Ajay`;
   }, [pathname]);
   if (pathname.startsWith("/admin")) return <AdminPage />;
   return <>
