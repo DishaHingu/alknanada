@@ -9,7 +9,7 @@ const featured = products.find(item => item.slug === "endless-love-necklace");
 const diamondBanners = [
   { slug: "ring-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Signature of Love", description: "Discover a timeless diamond ring, crafted to celebrate your most meaningful moments.", cta: "Shop Rings", href: "/fine-jewelry", image: "/jewelry-collection-banner.png" },
   { slug: "necklace-collection", eyebrow: "THE JEWEL BY AJAY", title: "Designed to Shine", description: "Discover timeless necklaces crafted for every celebration.", cta: "Shop Necklaces", href: "/fine-jewelry", image: "/necklace-hero-banner.png", imagePosition: "center center" },
-  { slug: "blue-diamond-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Brilliance in Blue", description: "Discover luminous blue diamonds, chosen to make every moment unforgettable.", cta: "Explore Fine Jewelry", href: "/fine-jewelry", image: "/blue-diamond.png", imagePosition: "right center" }
+  { slug: "statement-necklace", eyebrow: "THE JEWEL BY AJAY", title: "A Luminous Statement", description: "A brilliant diamond necklace, elevated by a striking golden centerpiece.", cta: "Explore Necklaces", href: "/fine-jewelry", image: "/blue-necklace-banner.png", imagePosition: "center top" }
 ];
 
 export default function HomePage() {
