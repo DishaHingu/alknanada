@@ -7,7 +7,7 @@ import NewsletterSignup from "../components/NewsletterSignup.jsx";
 
 const featured = products.find(item => item.slug === "endless-love-necklace");
 const diamondBanners = [
-  { slug: "ring-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Signature of Love", description: "Discover a timeless diamond ring, crafted to celebrate your most meaningful moments.", cta: "Shop Rings", href: "/fine-jewelry", image: "/ring-hero-banner.png", imagePosition: "right center" },
+  { slug: "ring-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Signature of Love", description: "Discover a timeless diamond ring, crafted to celebrate your most meaningful moments.", cta: "Shop Rings", href: "/fine-jewelry", image: "/jewelry-collection-banner.png" },
   { slug: "necklace-collection", eyebrow: "THE JEWEL BY AJAY", title: "Designed to Shine", description: "Discover timeless necklaces crafted for every celebration.", cta: "Shop Necklaces", href: "/fine-jewelry", image: "/necklace-hero-banner.png", imagePosition: "center center" },
   { slug: "blue-diamond-collection", eyebrow: "THE JEWEL BY AJAY", title: "A Brilliance in Blue", description: "Discover luminous blue diamonds, chosen to make every moment unforgettable.", cta: "Explore Fine Jewelry", href: "/fine-jewelry", image: "/blue-diamond.png", imagePosition: "right center" }
 ];
@@ -50,7 +50,7 @@ export default function HomePage() {
   return <div className="home-page">
     <section className="hw-hero" aria-label="The Jewel by Ajay featured collections">
       {slides.map((item, index) => <div key={item.slug || item.title} className={"hw-hero-slide" + (index === active ? " is-active" : "")} aria-hidden={index !== active}>
-        <img src={item.image} alt="" style={{ objectPosition: item.imagePosition || "center center" }} />
+        <img src={item.image} alt="" style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined} />
       </div>)}
       <div className="hw-hero-veil" />
       <div className="hw-hero-copy"><span className="eyebrow">{slide.eyebrow}</span><h1>{slide.title}</h1><p>{slide.description}</p><Link className="hw-link-light" to={slide.href || "/high-jewelry"}>{slide.cta || slide.action || "Discover"} <ArrowUpRight size={15} /></Link></div>
