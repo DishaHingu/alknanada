@@ -5,8 +5,11 @@
   isolation: isolate;
   width: 100%;
   max-width: none;
-  height: auto;
-  aspect-ratio: 1600 / 600;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  aspect-ratio: auto;
   background: #061a35;
   color: white;
   overflow: hidden;
@@ -344,8 +347,10 @@
   .diamond-category-card > span { font-size: 18px; padding-top: 9px; }
   .diamond-category-card > svg { margin-top: 12px; width: 13px; }
   .hw-hero {
-    height: 690px;
-    min-height: 620px;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .hw-hero-slide img {
     object-position: 58% center;
