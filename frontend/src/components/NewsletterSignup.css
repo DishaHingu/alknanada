@@ -9,3 +9,12 @@
 .newsletter-signup .newsletter-signup-status { margin-top: 14px; color: var(--navy); }
 .newsletter-signup-ornament { display: none; }
 @media (max-width: 480px) { .newsletter-signup-form { flex-direction: column; } .newsletter-signup-form input { flex: none; } }
+
+/* The form unfolds from its center as it scrolls into view. Older browsers show it at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .newsletter-signup-form { animation: newsletter-unfold linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .newsletter-signup h2 { animation: site-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes newsletter-unfold { from { opacity: 0; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(0); } }

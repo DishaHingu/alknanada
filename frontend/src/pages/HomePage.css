@@ -103,8 +103,8 @@
 }
 
 .home-page .hp-s2 {
-  background: #c4def5;
-  color: var(--navy);
+  background: #050403;
+  color: #fff;
 }
 
 .home-page .hp-s3 {
@@ -450,55 +450,49 @@
   color: var(--navy);
 }
 
+.home-page .hp-new {
+  padding-bottom: clamp(64px,8vw,116px);
+}
+
 .home-page .hp-gift {
   overflow: hidden;
-  background: linear-gradient(#7db9ea,#cfe6f8 58%,#cfe6f8);
-  height: clamp(520px,54vw,780px);
+  height: clamp(520px,42vw,820px);
+  background: #080c18;
+  color: #fff;
 }
 
-.home-page .hp-gift>svg:first-child {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 46%;
-}
-
-.home-page .hp-gift .hp-neck {
-  position: absolute;
-  width: clamp(520px,60vw,860px);
-  max-width: none;
-  left: 50%;
-  margin-left: calc(clamp(520px,60vw,860px)/-2);
-  top: calc(clamp(520px,60vw,860px)*-.23);
-  transform-origin: 50% 0;
-  animation: hp-sway 6s ease-in-out infinite alternate;
-}
-
-.home-page .hp-gift .hp-box {
-  position: absolute;
-  right: 6%;
-  bottom: 9%;
-  width: clamp(150px,22vw,320px);
-  height: auto;
-}
-
-.home-page .hp-gift canvas {
+.home-page .hp-iris, .home-page .hp-iris img, .home-page .hp-iris canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.home-page .hp-iris img {
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.home-page .hp-iris canvas {
   pointer-events: none;
 }
 
-.home-page .hp-cap {
-  text-align: center;
-  padding-block: 44px clamp(64px,8vw,110px);
+.home-page .hp-gift-copy {
+  position: absolute;
+  left: max(var(--gut),calc((100% - 1400px)/2 + var(--gut)));
+  top: 30%;
+  translate: 0 -50%;
+  width: min(520px,44%);
 }
 
-.home-page .hp-cap p {
-  margin: 14px auto 28px;
-  max-width: 56ch;
-  color: var(--soft);
+.home-page .hp-gift-copy h2 {
+  color: #fff;
+  font-size: clamp(38px,5vw,76px);
+}
+
+.home-page .hp-gift-copy p {
+  margin: 16px 0 24px;
+  max-width: 36ch;
 }
 
 .home-page .hp-gems {
@@ -614,24 +608,131 @@
   max-width: 50ch;
 }
 
-.home-page.hp-anim .hp-rv {
-  opacity: 0;
-  transform: translateY(46px);
-}
+/* Each section enters in its own way. .hp-in is added when it scrolls into view. */
 
-.home-page.hp-anim .hp-rv.hp-in {
+/* Types: cards turn open like pages */
+.home-page .hp-fan {
+  perspective: 1400px;
+}
+.home-page.hp-anim .hp-fan .hp-card {
+  opacity: 0;
+  transform: rotateY(-65deg);
+  transform-origin: 0 50%;
+}
+.home-page.hp-anim .hp-fan.hp-in .hp-card {
   opacity: 1;
   transform: none;
-  transition: opacity .9s var(--dl,0s),transform 1.1s var(--dl,0s) var(--ease);
+  transition: opacity .6s calc(var(--i)*.13s),transform 1.2s calc(var(--i)*.13s) var(--ease);
 }
 
-.home-page.hp-anim .hp-wipe>* {
-  clip-path: inset(0 0 100% 0);
+/* New products: come into focus */
+.home-page .hp-focus .hw-product-card {
+  animation: none;
+}
+.home-page.hp-anim .hp-focus .hw-product-card {
+  opacity: 0;
+  scale: .86;
+  filter: blur(14px);
+}
+.home-page.hp-anim .hp-focus.hp-in .hw-product-card {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+  transition: opacity .8s calc(var(--i)*.1s),scale 1s calc(var(--i)*.1s) var(--ease),filter .8s calc(var(--i)*.1s);
 }
 
-.home-page.hp-anim .hp-wipe.hp-in>* {
+/* Story: doors part over the photo while the text slides in */
+.home-page.hp-anim .hp-doors .hp-fill {
+  clip-path: inset(0 50%);
+  transform: scale(1.25);
+}
+.home-page.hp-anim .hp-doors.hp-in .hp-fill {
   clip-path: inset(0);
-  transition: clip-path 1.3s var(--dl,0s) var(--ease),transform 1.4s var(--ease);
+  transform: none;
+  transition: clip-path 1.5s var(--ease),transform 2.8s var(--ease);
+}
+.home-page.hp-anim .hp-slide-in {
+  overflow: hidden;
+}
+.home-page.hp-anim .hp-slide-in>* {
+  opacity: 0;
+  translate: 90px 0;
+}
+.home-page.hp-anim .hp-slide-in.hp-in>* {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity .8s .3s,translate 1.1s .3s var(--ease),color .4s;
+}
+.home-page.hp-anim .hp-slide-in.hp-in>:nth-child(2) { transition-delay: .45s,.45s,0s; }
+.home-page.hp-anim .hp-slide-in.hp-in>:nth-child(3) { transition-delay: .6s,.6s,0s; }
+.home-page.hp-anim .hp-slide-in.hp-in>:nth-child(4) { transition-delay: .75s,.75s,0s; }
+
+/* Two favourites: meet from opposite sides */
+.home-page.hp-anim .hp-meet {
+  overflow: hidden;
+}
+.home-page.hp-anim .hp-meet a {
+  opacity: 0;
+  translate: -45% 0;
+}
+.home-page.hp-anim .hp-meet a:last-child {
+  translate: 45% 0;
+}
+.home-page.hp-anim .hp-meet.hp-in a {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 1s,translate 1.4s var(--ease);
+}
+
+/* Gift: a circle of light opens from the box, then the words appear one by one */
+.home-page.hp-anim .hp-iris>* {
+  clip-path: circle(0 at 73% 55%);
+}
+.home-page.hp-anim .hp-iris.hp-in>* {
+  clip-path: circle(120% at 73% 55%);
+  transition: clip-path 2s var(--ease);
+}
+.home-page .hp-words span {
+  display: inline-block;
+  white-space: pre;
+}
+.home-page.hp-anim .hp-words span {
+  opacity: 0;
+  filter: blur(10px);
+}
+.home-page.hp-anim .hp-words.hp-in span {
+  opacity: 1;
+  filter: none;
+  transition: opacity .8s calc(.6s + var(--i)*.16s),filter .8s calc(.6s + var(--i)*.16s);
+}
+
+/* Colored diamonds: the stone rolls in */
+.home-page.hp-anim .hp-roll {
+  opacity: 0;
+  transform: translateX(-70%) rotate(-200deg);
+}
+.home-page.hp-anim .hp-roll.hp-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s,transform 1.9s var(--ease);
+}
+
+/* Visit: the emblem grows while the heading draws together */
+.home-page.hp-anim .hp-track>img {
+  scale: .3;
+}
+.home-page.hp-anim .hp-track h2 {
+  opacity: 0;
+  letter-spacing: .22em;
+}
+.home-page.hp-anim .hp-track.hp-in>img {
+  scale: 1;
+  transition: scale 2.4s var(--ease);
+}
+.home-page.hp-anim .hp-track.hp-in h2 {
+  opacity: 1;
+  letter-spacing: normal;
+  transition: opacity 1s,letter-spacing 1.5s var(--ease);
 }
 
 @media(max-width:1000px) {
@@ -717,9 +818,23 @@
   .home-page .hp-stage {
     width: 78%;
   }
-  .home-page .hp-gift .hp-box {
-    right: 4%;
-    bottom: 5%;
+  .home-page .hp-gift {
+    height: auto;
+  }
+  .home-page .hp-iris {
+    position: relative;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .home-page .hp-iris img {
+    object-position: 82% 50%;
+  }
+  .home-page .hp-gift-copy {
+    position: relative;
+    inset: auto;
+    translate: none;
+    width: auto;
+    padding: 30px var(--gut) 50px;
   }
 }
 

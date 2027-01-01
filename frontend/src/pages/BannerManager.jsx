@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ImagePlus, Pencil, Plus, Save, Trash2, Upload, X } from "lucide-react";
+import { request, uploadImage as uploadToCloudinary } from "../data/adminApi.js";
 
 const emptyBanner = {
   eyebrow: "THE JEWEL BY AJAY",
@@ -13,16 +14,6 @@ const emptyBanner = {
   order: 1,
   active: true
 };
-
-async function request(url, options = {}) {
-  const response = await fetch(url, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...options.headers }
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "The request could not be completed.");
-  return result;
-}
 
 export default function BannerManager() {
   const [banners, setBanners] = useState([]);
@@ -57,33 +48,10 @@ export default function BannerManager() {
     if (!file) return;
     setError("");
     setMessage("");
-    if (!file.type.startsWith("image/")) {
-      setError("Choose an image file.");
-      return;
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      setError("Choose an image smaller than 10 MB.");
-      return;
-    }
-
     setBusy(true);
     try {
-      const signed = await request("/api/admin/cloudinary-signature", { method: "POST", body: "{}" });
-      const uploadData = new FormData();
-      uploadData.append("file", file);
-      uploadData.append("api_key", signed.apiKey);
-      uploadData.append("timestamp", String(signed.timestamp));
-      uploadData.append("folder", signed.folder);
-      uploadData.append("signature", signed.signature);
-
-      const uploadResponse = await fetch(`https://api.cloudinary.com/v1_1/${signed.cloudName}/image/upload`, {
-        method: "POST",
-        body: uploadData
-      });
-      const uploaded = await uploadResponse.json();
-      if (!uploadResponse.ok) throw new Error(uploaded.error?.message || "Cloudinary could not upload this image.");
-
-      setForm((current) => ({ ...current, image: uploaded.secure_url, imagePublicId: uploaded.public_id }));
+      const uploaded = await uploadToCloudinary(file, "homepage-banners");
+      setForm((current) => ({ ...current, image: uploaded.url, imagePublicId: uploaded.publicId }));
       setMessage("Image uploaded. Save the banner to publish it.");
     } catch (uploadError) {
       setError(uploadError.message);

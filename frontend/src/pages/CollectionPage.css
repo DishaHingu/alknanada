@@ -8,6 +8,10 @@
 .collection-large-grid > :only-child .collection-image { aspect-ratio: 1.4; }
 .collection-large-grid > :only-child .collection-card-copy { padding: 30px clamp(24px, 5vw, 80px); }
 .collection-large-grid > :only-child h3 { margin: 6px 0 14px; font-size: clamp(32px, 4vw, 50px); }
+.collection-category { padding-top: clamp(60px, 7vw, 100px); }
+.collection-empty { max-width: 560px; margin: 0 auto; padding: 0 20px clamp(64px, 7vw, 100px); text-align: center; }
+.collection-empty h2 { margin: 0 0 10px; color: var(--navy); }
+.collection-empty p { margin: 0 0 24px; }
 .collection-products { padding-bottom: clamp(64px, 7vw, 100px); }
 @media (max-width: 760px) {
   .collection-large-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }

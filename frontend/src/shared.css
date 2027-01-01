@@ -4,6 +4,7 @@
 .photo-cutout { object-fit: cover; object-position: 50% 80%; }
 .photo-gem { object-fit: contain; padding: 11%; }
 .photo-plain { object-fit: contain; }
+:is(.hw-product-image, .product-thumbnails, .inquiry-piece) .photo-plain { object-fit: cover; }
 /* The jewel sits right of centre in the banner photos */
 .photo-full { object-position: 72% 50%; }
 :is(.collection-image, .hw-product-image, .editorial-image, .product-main-image, .product-thumbnails button, .catalog-image):has(.photo-cutout) { background: radial-gradient(#8d1f38, #430a18); }

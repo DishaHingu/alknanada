@@ -9,11 +9,12 @@ export function getDatabase() {
   }
 
   if (!databasePromise) {
-    const client = new MongoClient(uri);
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 });
     databasePromise = client.connect()
       .then(async (connectedClient) => {
         const database = connectedClient.db(process.env.MONGODB_DB || undefined);
         await database.collection("newsletterSubscribers").createIndex({ email: 1 }, { unique: true });
+        await database.collection("products").createIndex({ slug: 1 }, { unique: true });
         return database;
       })
       .catch(async (error) => {

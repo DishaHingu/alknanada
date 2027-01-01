@@ -22,21 +22,27 @@ export async function subscribeEmail(email) {
   return result.upsertedCount === 0;
 }
 
-export async function getAdminSummary(productCount, collectionCount) {
+export async function getAdminSummary(collectionCount) {
   const database = await getDatabase();
-  const [appointments, subscribers, recentAppointments] = await Promise.all([
+  const recent = (name) => database.collection(name).find({}).sort({ createdAt: -1 }).limit(5).toArray();
+  const [products, inquiries, newInquiries, appointments, subscribers, recentInquiries, recentAppointments] = await Promise.all([
+    database.collection("products").countDocuments(),
+    database.collection("inquiries").countDocuments(),
+    database.collection("inquiries").countDocuments({ status: "new" }),
     database.collection("appointments").countDocuments(),
     database.collection("newsletterSubscribers").countDocuments(),
-    database.collection("appointments").find({}, { projection: { _id: 0 } })
-      .sort({ createdAt: -1 })
-      .limit(5)
-      .toArray()
+    recent("inquiries"),
+    recent("appointments")
   ]);
+  const withId = ({ _id, ...item }) => ({ ...item, id: _id.toString() });
   return {
-    products: productCount,
+    products,
     collections: collectionCount,
+    inquiries,
+    newInquiries,
     appointments,
     subscribers,
-    recentAppointments
+    recentInquiries: recentInquiries.map(withId),
+    recentAppointments: recentAppointments.map(withId)
   };
 }

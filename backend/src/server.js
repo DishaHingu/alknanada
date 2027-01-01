@@ -1,10 +1,11 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import { campaigns, collections, navigation, products, salons } from "./data.js";
+import { campaigns, collections, navigation, salons } from "./data.js";
 import { saveAppointment, subscribeEmail } from "./persistence.js";
 import { getDatabase } from "./database.js";
 import adminRoutes from "./admin-routes.js";
+import catalogRoutes from "./catalog-routes.js";
 
 const app = express();
 const port = Number(process.env.PORT || 4001);
@@ -51,24 +52,7 @@ app.get("/api/collections", (req, res) => {
   res.json({ items, total: items.length });
 });
 
-app.get("/api/products", (req, res) => {
-  const segment = cleanText(req.query.segment, 40).toLowerCase();
-  const query = cleanText(req.query.q, 100).toLowerCase();
-  const items = products.filter((product) => {
-    const inSegment = !segment || segment === "all" || product.segment === segment;
-    const matchesQuery = !query || [
-      product.name, product.category, product.collection, product.reference, product.metal, product.description
-    ].some((field) => String(field || "").toLowerCase().includes(query));
-    return inSegment && matchesQuery;
-  });
-  res.json({ items, total: items.length });
-});
-
-app.get("/api/products/:slug", (req, res) => {
-  const product = products.find((item) => item.slug === req.params.slug);
-  if (!product) return errorResponse(res, 404, "Product not found.");
-  return res.json({ item: product });
-});
+app.use("/api", catalogRoutes);
 
 app.get("/api/salons", (req, res) => {
   const city = cleanText(req.query.city, 80).toLowerCase();

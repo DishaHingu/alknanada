@@ -4,13 +4,14 @@ import { ObjectId } from "mongodb";
 import { v2 as cloudinary } from "cloudinary";
 import { rateLimit } from "express-rate-limit";
 import { getDatabase } from "./database.js";
-import { collections, products } from "./data.js";
+import { collections } from "./data.js";
+import { createProduct, inquiryStatuses, normalizeProduct, toProduct } from "./catalog.js";
 import { getAdminSummary } from "./persistence.js";
 
 const router = Router();
 const cookieName = "jewel_admin_session";
 const sessionDuration = 8 * 60 * 60 * 1000;
-const uploadFolder = "homepage-banners";
+const uploadFolders = ["homepage-banners", "products"];
 
 const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -44,7 +45,7 @@ function hasAdminSession(req) {
 }
 
 function requireAdmin(req, res, next) {
-  if (!hasAdminSession(req)) return res.status(401).json({ error: "Please sign in to manage banners." });
+  if (!hasAdminSession(req)) return res.status(401).json({ error: "Please sign in again." });
   return next();
 }
 
@@ -124,7 +125,7 @@ router.get("/admin/session", (req, res) => {
 });
 
 router.get("/admin/summary", requireAdmin, async (_req, res) => {
-  res.json(await getAdminSummary(products.length, collections.length));
+  res.json(await getAdminSummary(collections.length));
 });
 
 router.post("/admin/logout", (_req, res) => {
@@ -179,19 +180,67 @@ router.delete("/admin/banners/:id", async (req, res) => {
   return res.json({ deleted: true });
 });
 
+router.param("id", (_req, res, next, id) => ObjectId.isValid(id) ? next() : res.status(400).json({ error: "Invalid ID." }));
+
+router.get("/admin/products", async (_req, res) => {
+  const products = await (await getDatabase()).collection("products").find({}).sort({ createdAt: -1 }).toArray();
+  return res.json({ items: products.map(toProduct) });
+});
+
+router.post("/admin/products", async (req, res) => {
+  const result = normalizeProduct(req.body);
+  if (result.error) return res.status(400).json({ error: result.error });
+  return res.status(201).json({ item: await createProduct(result.value) });
+});
+
+router.put("/admin/products/:id", async (req, res) => {
+  const result = normalizeProduct(req.body);
+  if (result.error) return res.status(400).json({ error: result.error });
+  // The address (slug) stays the same so links that were already shared keep working.
+  const updated = await (await getDatabase()).collection("products").findOneAndUpdate(
+    { _id: new ObjectId(req.params.id) },
+    { $set: { ...result.value, updatedAt: new Date().toISOString() } },
+    { returnDocument: "after" }
+  );
+  return updated ? res.json({ item: toProduct(updated) }) : res.status(404).json({ error: "Product not found." });
+});
+
+router.patch("/admin/inquiries/:id", async (req, res) => {
+  const status = req.body?.status;
+  if (!inquiryStatuses.includes(status)) return res.status(400).json({ error: "Choose a valid status." });
+  const result = await (await getDatabase()).collection("inquiries").updateOne({ _id: new ObjectId(req.params.id) }, { $set: { status } });
+  return result.matchedCount ? res.json({ status }) : res.status(404).json({ error: "Inquiry not found." });
+});
+
+for (const [path, name] of [["inquiries", "inquiries"], ["appointments", "appointments"], ["subscribers", "newsletterSubscribers"]]) {
+  router.get("/admin/" + path, async (_req, res) => {
+    const items = await (await getDatabase()).collection(name).find({}).sort({ createdAt: -1 }).limit(500).toArray();
+    return res.json({ items: items.map(({ _id, ...item }) => ({ ...item, id: _id.toString() })) });
+  });
+}
+
+for (const name of ["products", "inquiries"]) {
+  router.delete("/admin/" + name + "/:id", async (req, res) => {
+    const result = await (await getDatabase()).collection(name).deleteOne({ _id: new ObjectId(req.params.id) });
+    return result.deletedCount ? res.json({ deleted: true }) : res.status(404).json({ error: "This item no longer exists." });
+  });
+}
+
 router.post("/admin/cloudinary-signature", (req, res) => {
   const { cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret } = cloudinary.config();
   if (!cloudName || !apiKey || !apiSecret) {
     return res.status(503).json({ error: "Cloudinary is not configured. Set CLOUDINARY_URL in Vercel." });
   }
 
+  const folder = req.body?.folder ?? uploadFolders[0];
+  if (!uploadFolders.includes(folder)) return res.status(400).json({ error: "Invalid upload folder." });
   const timestamp = Math.floor(Date.now() / 1000);
-  const params = { folder: uploadFolder, timestamp };
+  const params = { folder, timestamp };
   return res.json({
     cloudName,
     apiKey,
     timestamp,
-    folder: uploadFolder,
+    folder,
     signature: cloudinary.utils.api_sign_request(params, apiSecret)
   });
 });
