@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, MapPin, Phone, Sparkles } from "lucide-react";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowRight, MapPin, Phone, Sparkles } from "lucide-react";
 import "./ServicePages.css";
 import { assets, products } from "../data/site.js";
-import { PageHero, SectionIntro } from "../components/SiteBlocks.jsx";
+import { PageHero, Photo, SectionIntro } from "../components/SiteBlocks.jsx";
 
 const serviceCopy = {
-  salons: { eyebrow: "A PERSONAL WELCOME", title: "Find My Harry Winston", description: "We look forward to welcoming you to the extraordinary world of Harry Winston." },
-  appointment: { eyebrow: "A PERSONAL EXPERIENCE", title: "Schedule an Appointment", description: "Discover the world of Harry Winston with a personal appointment at one of our salons." },
-  assistance: { eyebrow: "WE ARE HERE TO HELP", title: "Request Assistance", description: "Our client services team is pleased to assist with your inquiry." },
-  catalogs: { eyebrow: "THE WORLD OF HARRY WINSTON", title: "Explore our Catalogs", description: "Discover the collections, stories and savoir-faire of the House." },
-  services: { eyebrow: "CLIENT SERVICES", title: "Exceptional service, always", description: "Our salons and client services team are here to help with every detail." },
-  legal: { eyebrow: "THE HOUSE OF HARRY WINSTON", title: "Information and policies", description: "Learn more about how we care for our clients and our House." }
+  salons: { eyebrow: "A personal welcome", title: "Visit The Jewel by Ajay", description: "See our jewelry in person." },
+  appointment: { eyebrow: "A personal experience", title: "Schedule an Appointment", description: "Meet The Jewel by Ajay with a personal appointment." },
+  assistance: { eyebrow: "We are here to help", title: "Request Assistance", description: "Our client services team is pleased to assist with your inquiry." },
+  catalogs: { eyebrow: "The Jewel by Ajay", title: "Explore our Catalogs", description: "Discover our collections." },
+  services: { eyebrow: "Client services", title: "Exceptional service, always", description: "Our team is here to help with every detail." },
+  legal: { eyebrow: "The Jewel by Ajay", title: "Information and policies", description: "Our terms and policies." }
 };
 
 function SalonLocator() {
@@ -25,15 +25,15 @@ function SalonLocator() {
     return () => { current = false; };
   }, [city]);
   return <section className="salon-search page-shell">
-    <div className="salon-search-head"><div><span className="eyebrow">VISIT A SALON</span><h2>Experience the House in person.</h2><p>Connect with our advisors to explore the world of Harry Winston.</p></div><label className="salon-filter"><span>City or country</span><input value={city} onChange={(event) => setCity(event.target.value)} placeholder="Search by location" /></label></div>
-    {loading ? <p className="service-note">Finding salons…</p> : salons.length ? <div className="salon-grid">{salons.map((salon) => <article className="salon-card" key={salon.id}><MapPin size={18} /><span className="eyebrow">{salon.region}</span><h3>{salon.name}</h3><p>{salon.city}, {salon.country}</p><Link to="/appointment">Schedule an appointment <ArrowRight size={14} /></Link></article>)}</div> : <div className="search-empty"><h3>No salons found</h3><p>Try another city or country.</p></div>}
+    <div className="salon-search-head"><div><span className="eyebrow">Visit a salon</span><h2>See our jewelry in person.</h2><p>Book an appointment and we will help you find the right piece.</p></div>{(salons.length > 0 || city) && <label className="salon-filter"><span>City or country</span><input value={city} onChange={(event) => setCity(event.target.value)} placeholder="Search by location" /></label>}</div>
+    {loading ? <p className="service-note">Finding salons…</p> : salons.length ? <div className="salon-grid">{salons.map((salon) => <article className="salon-card" key={salon.id}><MapPin size={18} /><span className="eyebrow">{salon.region}</span><h3>{salon.name}</h3><p>{salon.city}, {salon.country}</p><Link to="/appointment">Schedule an appointment <ArrowRight size={14} /></Link></article>)}</div> : city ? <div className="search-empty"><h3>No showrooms found</h3><p>Try another city or country.</p></div> : <div className="search-empty"><h3>Visits are by appointment</h3><p><Link to="/appointment">Schedule an appointment <ArrowRight size={14} /></Link></p></div>}
   </section>;
 }
 
 function RequestForm({ type }) {
   const [params] = useSearchParams();
   const product = type === "assistance" && products.find(item => item.slug === params.get("product"));
-  const [form, setForm] = useState({ name: "", email: "", city: "New York" });
+  const [form, setForm] = useState({ name: "", email: "", city: "" });
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const requestType = type === "assistance" ? "request-assistance" : "salon-appointment";
@@ -44,18 +44,18 @@ function RequestForm({ type }) {
       const response = await fetch("/api/appointments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, requestType, product: product?.slug }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Please review your details and try again.");
-      setStatus(result.message || "Thank you. Your request has been received."); setForm({ name: "", email: "", city: "New York" });
+      setStatus(result.message || "Thank you. Your request has been received."); setForm({ name: "", email: "", city: "" });
     } catch (error) { setStatus(error.message || "We could not connect just now. Please try again."); }
     finally { setBusy(false); }
   };
   return <section className="request-section page-shell">
-    <div className="request-aside"><span className="eyebrow">A PERSONAL WELCOME</span><h2>{type === "assistance" ? "How may we assist you?" : "We look forward to welcoming you."}</h2><p>{type === "assistance" ? "Share a few details and a member of our team will be in touch." : "Please share your preferred salon and contact information."}</p><span className="service-note"><Phone size={15} /> By appointment at select salons</span></div>
+    <div className="request-aside"><span className="eyebrow">A personal welcome</span><h2>{type === "assistance" ? "How may we assist you?" : "We look forward to meeting you."}</h2><p>{type === "assistance" ? "Share a few details and a member of our team will be in touch." : "Please share your city and contact information."}</p><span className="service-note"><Phone size={15} /> By appointment</span></div>
     <form className="service-form" onSubmit={submit}>
       {product && <p>{product.name} · Ref. {product.reference}</p>}
       {product && <label>Your inquiry<input name="message" required maxLength={500} value={form.message || ""} onChange={update} placeholder="What would you like to know?" /></label>}
       <label>Full name<input name="name" autoComplete="name" required value={form.name} onChange={update} placeholder="Your name" /></label>
       <label>Email address<input name="email" type="email" autoComplete="email" required value={form.email} onChange={update} placeholder="email@example.com" /></label>
-      <label>Preferred salon city<select name="city" value={form.city} onChange={update}><option>New York</option><option>Beverly Hills</option><option>London</option><option>Paris</option><option>Geneva</option><option>Tokyo</option><option>Singapore</option></select></label>
+      <label>Your city<input name="city" autoComplete="address-level2" required maxLength={80} value={form.city} onChange={update} placeholder="Your city" /></label>
       <button className="hw-button" disabled={busy}>{busy ? "Sending…" : type === "assistance" ? "Send request" : "Request an appointment"} <ArrowRight size={15} /></button>
       {status && <p className="hw-form-status" role="status">{status}</p>}
       <small>Submitting this form securely saves your request to our database.</small>
@@ -64,38 +64,31 @@ function RequestForm({ type }) {
 }
 
 function CatalogContent() {
-  return <section className="catalog-feature page-shell"><div className="catalog-image"><img src={assets.romanceDetail} alt="Harry Winston ruby and diamond necklace" /></div><div><span className="eyebrow">COLLECTIONS AND STORIES</span><h2>A world of extraordinary jewels.</h2><p>Discover the spirit of Harry Winston through our collection stories and seasonal highlights.</p><a href="https://www.harrywinston.com/en" target="_blank" rel="noreferrer" className="text-link">Explore the House online <ArrowUpRight size={15} /></a></div></section>;
+  return <section className="catalog-feature page-shell"><div className="catalog-image"><Photo src={assets.ring} alt="Diamond ring" /></div><div><span className="eyebrow">Collections and stories</span><h2>Explore our jewelry.</h2><p>Browse the collections from The Jewel by Ajay.</p><Link to="/fine-jewelry" className="text-link">Explore fine jewelry <ArrowRight size={15} /></Link></div></section>;
 }
 
 function ServiceLanding({ legal = false }) {
-  const links = legal ? ["Terms of Use", "Privacy Policy", "Cookie Notice", "Accessibility"] : ["Product Care", "Frequently Asked Questions", "Watch Warranty", "Jewelry Care"];
-  return <section className="service-link-grid page-shell">{links.map((label, index) => <article key={label}><span className="eyebrow">{legal ? "LEGAL TERMS" : "CLIENT SERVICES"} · 0{index + 1}</span><h2>{label}</h2><p>Find helpful information and guidance from the House of Harry Winston.</p><Link to={legal ? "/legal/privacy" : "/services/product-care"}>Learn more <ArrowRight size={14} /></Link></article>)}</section>;
+  const links = legal ? ["Terms of Use", "Privacy Policy", "Cookie Notice", "Accessibility"] : ["Product Care", "Frequently Asked Questions", "Jewelry Care"];
+  return <section className="service-link-grid page-shell">{links.map((label) => <article key={label}><span className="eyebrow">{legal ? "Legal terms" : "Client services"}</span><h2>{label}</h2><p>Find helpful information and guidance from The Jewel by Ajay.</p><Link to={legal ? "/legal/privacy" : "/services/product-care"}>Learn more <ArrowRight size={14} /></Link></article>)}</section>;
 }
 
 export function ServicePage({ type }) {
   const copy = serviceCopy[type] || serviceCopy.services;
-  return <div className="service-page"><div className="breadcrumb page-shell"><Link to="/">Home</Link><span>/</span><span>{copy.title}</span></div><PageHero eyebrow={copy.eyebrow} title={copy.title} description={copy.description} image={type === "catalogs" ? assets.romance : assets.sardinia} compact={type === "appointment" || type === "assistance"} />
-    {type === "salons" ? <SalonLocator /> : type === "appointment" || type === "assistance" ? <RequestForm type={type} /> : type === "catalogs" ? <CatalogContent /> : <><section className="service-intro page-shell"><SectionIntro eyebrow="THE HARRY WINSTON EXPERIENCE" title="A legacy of exceptional care" description="From a personal salon visit to dedicated client assistance, our teams are here to make every moment extraordinary." /></section><ServiceLanding legal={type === "legal"} /></>}
+  return <div className="service-page"><div className="breadcrumb page-shell"><Link to="/">Home</Link><span>/</span><span>{copy.title}</span></div><PageHero eyebrow={copy.eyebrow} title={copy.title} description={copy.description} image={{ catalogs: assets.romance, appointment: "/blue-necklace-banner.png", assistance: assets.antarctica }[type] || assets.sardinia} compact={type === "appointment" || type === "assistance"} />
+    {type === "salons" ? <SalonLocator /> : type === "appointment" || type === "assistance" ? <RequestForm type={type} /> : type === "catalogs" ? <CatalogContent /> : <><section className="service-intro page-shell"><SectionIntro eyebrow="The Jewel by Ajay experience" title="Care at every step" description="From your first visit to looking after your jewelry, we are here to help." /></section><ServiceLanding legal={type === "legal"} /></>}
   </div>;
 }
 
-const articleTitles = {
-  history: ["The History of the House", "A legacy shaped by extraordinary diamonds"],
-  "king-of-diamonds": ["The King of Diamonds", "A singular vision for the world's rarest gems"],
-  "rare-jewels": ["Rare Jewels of the World", "The natural wonder of extraordinary stones"],
-  archives: ["The Winston Archives", "A collection of remarkable stories"],
-  craftsmanship: ["Our Craftsmanship", "The art and precision behind every jewel"],
-  "our-stones": ["Our Stones", "A deep respect for nature's rarest treasures"],
-  "our-design": ["Our Design", "A jewel begins with the stone"],
-  watchmaking: ["Watchmaking & Métiers d’Art", "Exceptional artistry, measured in time"],
-  "jeweler-to-the-stars": ["Jeweler to the Stars", "A story in celebrated jewels"],
-  news: ["News & Events", "Stories from the House"],
-  careers: ["Careers", "Join the House of Harry Winston"],
-  philanthropy: ["Philanthropy", "A lasting commitment to our community"]
+const articles = {
+  history: { title: "Our Story", subtitle: "Diamond jewelry for meaningful moments", text: ["The Jewel by Ajay creates diamond jewelry for life's most meaningful moments.", "From engagement rings to everyday pieces, we help you choose jewelry you will want to keep."] },
+  "our-stones": { title: "Our Stones", subtitle: "Every piece starts with the diamond", text: ["We begin with the stone: its cut, its color and the way it catches the light.", "The design follows, so the diamond stays at the center of the finished piece."] },
+  craftsmanship: { title: "Our Craftsmanship", subtitle: "Made with care", text: ["Each jewel is made with care and precision, from the setting to the final polish.", "Book an appointment to see the details up close."] }
 };
 
 export function HouseArticlePage() {
-  const { topic = "history" } = useParams();
-  const [title, subtitle] = articleTitles[topic] || [topic.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase()), "Discover the world of Harry Winston"];
-  return <div className="house-article-page"><div className="breadcrumb page-shell"><Link to="/">Home</Link><span>/</span><Link to="/the-house">The House</Link><span>/</span><span>{title}</span></div><PageHero eyebrow="THE HOUSE OF HARRY WINSTON" title={title} description={subtitle} image={topic.includes("stone") ? assets.iceland : assets.sardinia} /><section className="house-article-copy page-shell"><span className="eyebrow">NEW YORK · EST. 1932</span><h2>{subtitle}</h2><p>Since its founding, the House of Harry Winston has followed a singular belief: a jewel should reveal the natural beauty of its rarest stone. This vision has shaped a legacy of exceptional diamonds, thoughtful design and extraordinary craftsmanship.</p><p>Each creation begins with close attention to the character of the gem. The artisans of the House bring its light to life through refined techniques and a deeply considered approach.</p><Link className="text-link" to="/the-house">Discover the House <ArrowRight size={15} /></Link></section><section className="house-article-cta"><Sparkles size={25} /><h2>Exceptional by nature.</h2><Link to="/high-jewelry" className="text-link">Explore High Jewelry <ArrowRight size={15} /></Link></section></div>;
+  const { topic } = useParams();
+  const article = Object.hasOwn(articles, topic) ? articles[topic] : null;
+  if (!article) return <Navigate to="/the-house" replace />;
+  const { title, subtitle, text } = article;
+  return <div className="house-article-page"><div className="breadcrumb page-shell"><Link to="/">Home</Link><span>/</span><Link to="/the-house">The House</Link><span>/</span><span>{title}</span></div><PageHero eyebrow="The Jewel by Ajay" title={title} description={subtitle} image={topic === "our-stones" ? assets.iceland : assets.sardinia} /><section className="house-article-copy page-shell"><span className="eyebrow">The Jewel by Ajay</span><h2>{subtitle}</h2>{text.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<Link className="text-link" to="/the-house">About The Jewel by Ajay <ArrowRight size={15} /></Link></section><section className="house-article-cta"><Sparkles size={25} /><h2>Find your next piece.</h2><Link to="/high-jewelry" className="text-link">Explore High Jewelry <ArrowRight size={15} /></Link></section></div>;
 }

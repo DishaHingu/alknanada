@@ -10,4 +10,4 @@ The `/admin` page requires an `ADMIN_PASSWORD` environment variable of at least 
 
 Run `npm run build` for a production frontend build, or `npm start` to start the API alone.
 
-The storefront uses public image assets from the Harry Winston media site. Appointment, assistance, and newsletter forms save submissions to the configured MongoDB database; they do not submit to Harry Winston.
+Appointment, assistance, and newsletter forms save submissions to the configured MongoDB database. Some storefront photos are temporary and should be replaced with The Jewel by Ajay's own.

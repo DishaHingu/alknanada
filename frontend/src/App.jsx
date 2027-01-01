@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import NewsletterSignup from "./components/NewsletterSignup.jsx";
@@ -18,13 +18,11 @@ function ScrollToTop() {
 }
 
 function SegmentAlias() {
-  const { category } = useParams();
-  const segment = category === "watches" ? "timepieces" : "fine-jewelry";
-  return <CollectionPage key={segment} segment={segment} />;
+  return <CollectionPage segment="fine-jewelry" />;
 }
 
 function NotFound() {
-  return <main className="not-found page-shell"><span className="eyebrow">THE HOUSE OF HARRY WINSTON</span><h1>This page could not be found.</h1><p>Continue exploring exceptional jewels and stories from the House.</p><Link className="hw-button" to="/">Return to the homepage</Link></main>;
+  return <main className="not-found page-shell"><span className="eyebrow">The Jewel by Ajay</span><h1>This page could not be found.</h1><p>Continue exploring diamond jewelry from The Jewel by Ajay.</p><Link className="hw-button" to="/">Return to the homepage</Link></main>;
 }
 
 export default function App() {
@@ -45,7 +43,6 @@ export default function App() {
         <Route path="/high-jewelry" element={<CollectionPage />} />
         <Route path="/fine-jewelry" element={<CollectionPage />} />
         <Route path="/engagement-bridal" element={<CollectionPage />} />
-        <Route path="/timepieces" element={<CollectionPage />} />
         <Route path="/accessories" element={<CollectionPage />} />
         <Route path="/collections/:slug" element={<CollectionDetailPage />} />
         <Route path="/collection/:slug" element={<CollectionDetailPage />} />
@@ -59,7 +56,6 @@ export default function App() {
         <Route path="/services/:topic" element={<ServicePage type="services" />} />
         <Route path="/category/:category" element={<SegmentAlias />} />
         <Route path="/engagement-bridal/:category" element={<CollectionPage />} />
-        <Route path="/timepieces/:category" element={<CollectionPage />} />
         <Route path="/legal/:topic" element={<ServicePage type="legal" />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

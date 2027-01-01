@@ -12,6 +12,8 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
 app.use(cors());
 app.use(express.json({ limit: "24kb" }));
 
+const cleanText = (value, maxLength = 120) => String(value ?? "").trim().slice(0, maxLength);
+
 app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "the-jewel-by-ajay-api" }));
 app.get("/api/banners", async (_req, res) => {
   const database = await getDatabase();
@@ -21,20 +23,33 @@ app.get("/api/banners", async (_req, res) => {
 app.get("/api/navigation", (_req, res) => res.json({ items: navigation }));
 app.get("/api/campaigns", (_req, res) => res.json({ items: campaigns }));
 app.get("/api/collections", (req, res) => {
-  const segment = String(req.query.segment || "").toLowerCase();
+  const segment = cleanText(req.query.segment, 40).toLowerCase();
   const items = !segment || segment === "all" ? collections : collections.filter((item) => item.segment === segment);
   res.json({ items, total: items.length });
 });
 app.get("/api/products", (req, res) => {
-  const query = String(req.query.q || "").toLowerCase();
-  const items = products.filter((product) => !query || [product.name, product.category, product.collection, product.reference].some((field) => String(field || "").toLowerCase().includes(query)));
+  const segment = cleanText(req.query.segment, 40).toLowerCase();
+  const query = cleanText(req.query.q, 100).toLowerCase();
+  const items = products.filter((product) => {
+    const inSegment = !segment || segment === "all" || product.segment === segment;
+    const matchesQuery = !query || [
+      product.name, product.category, product.collection, product.reference, product.metal, product.description
+    ].some((field) => String(field || "").toLowerCase().includes(query));
+    return inSegment && matchesQuery;
+  });
   res.json({ items, total: items.length });
 });
 app.get("/api/products/:slug", (req, res) => {
   const item = products.find((product) => product.slug === req.params.slug);
   return item ? res.json({ item }) : res.status(404).json({ error: "Product not found." });
 });
-app.get("/api/salons", (_req, res) => res.json({ items: salons, total: salons.length }));
+app.get("/api/salons", (req, res) => {
+  const city = cleanText(req.query.city, 80).toLowerCase();
+  const items = !city
+    ? salons
+    : salons.filter((salon) => salon.city.toLowerCase().includes(city) || salon.country.toLowerCase().includes(city));
+  res.json({ items, total: items.length });
+});
 app.post("/api/appointments", async (req, res) => {
   const name = String(req.body?.name ?? "").trim().slice(0, 80);
   const email = String(req.body?.email ?? "").trim().slice(0, 180).toLowerCase();

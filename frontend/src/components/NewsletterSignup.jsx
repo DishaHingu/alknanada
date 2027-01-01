@@ -31,7 +31,7 @@ export default function NewsletterSignup() {
   return (
     <section className="newsletter-signup" id="newsletter">
       <h2>Subscribe to Newsletters</h2>
-      <p>We look forward to welcoming you to the extraordinary world of Harry Winston, where our legacy becomes yours.</p>
+      <p>Be the first to see new designs and collections from The Jewel by Ajay.</p>
       <form className="newsletter-signup-form" onSubmit={subscribe}>
         <label className="sr-only" htmlFor="newsletter-signup-email">Email address</label>
         <input id="newsletter-signup-email" type="email" required placeholder="Email" value={email} onChange={(event) => setEmail(event.target.value)} />

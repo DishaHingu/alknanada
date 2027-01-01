@@ -1,32 +1,28 @@
-const root = "https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int";
-
+// Temporary photos already in the project. Replace with The Jewel by Ajay's own photos.
 export const assets = {
-  romance: root + "/high-jewelry/winston-with-love/endless-love-necklace/prod_wwl_purple_a.png?rev=1be9cb971f5f4285b567834a21baeef1",
-  romanceDetail: root + "/high-jewelry/winston-with-love/endless-love-necklace/prod_wwl_purple_b.png?rev=c5df54eafe6b497fa6c1a3a83bf94c98",
-  sardinia: root + "/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_sardinia_1d.jpg?rev=65448f77f5c9413194e6cf98ae829ca1",
-  tahiti: root + "/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_tahiti_1d.jpg?rev=924e57b532964c80848e7b12d1c67783",
-  antarctica: root + "/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_antartica_1d.jpg?rev=56e4eb249b544f0ea6315fb7efb08377",
-  iceland: root + "/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_iceland_1d.jpg?rev=0e674187f7b240ffbb0add7dc5f1c151",
-  salon: root + "/locations/generic/sbs_salon_general.jpg?rev=f449513b2c5b48c1b34bbbfcd7de0815"
+  romance: "/necklace-hero-banner.png",
+  romanceDetail: "/necklace-hero-banner.png",
+  ring: "/ring-hero-banner.png",
+  sardinia: "/jewelry-collection-banner.png",
+  tahiti: "/blue-diamond.png",
+  antarctica: "/bracelet-hero-banner.png",
+  iceland: "/pink-diamond.png",
+  salon: "/jewelry-collection-banner.png"
 };
 
 export const campaigns = [
-  { slug: "art-of-giving", eyebrow: "A HOUSE OF EXCEPTIONAL JEWELS", title: "The Art of Giving", description: "Celebrate those closest to you with exceptional jewels and timepieces they can treasure for a lifetime.", image: assets.sardinia, action: "Discover", href: "/high-jewelry", position: "center" },
-  { slug: "enduring-romance", eyebrow: "A SEASON TO CELEBRATE", title: "An Enduring Romance", description: "Find exceptional jewels to celebrate the season of romance.", image: assets.romance, action: "Discover", href: "/engagement-bridal", position: "right" },
-  { slug: "wondrous-timepieces", eyebrow: "HARRY WINSTON TIMEPIECES", title: "Wondrous Timepieces", description: "Give the gift of timeless elegance.", image: assets.tahiti, action: "Discover", href: "/timepieces", position: "center" },
-  { slug: "season-to-celebrate", eyebrow: "A HOUSE ICON", title: "A Season to Celebrate", description: "The iconic Cluster Collection, inspired by nature's own brilliance.", image: assets.antarctica, action: "Discover", href: "/fine-jewelry", position: "center" },
-  { slug: "rare-jewels", eyebrow: "RARE JEWELS OF THE WORLD", title: "Exceptional by nature", description: "Discover Harry Winston Rare Jewels of the World.", image: assets.iceland, action: "Discover", href: "/high-jewelry", position: "center" }
+  { slug: "art-of-giving", eyebrow: "The Jewel by Ajay", title: "The Joy of Giving", description: "Choose a diamond jewel to mark a day worth remembering.", image: assets.sardinia, action: "Discover", href: "/high-jewelry", position: "center" },
+  { slug: "enduring-romance", eyebrow: "ENGAGEMENT AND BRIDAL", title: "A Promise in Diamonds", description: "Find a ring that tells your story.", image: assets.ring, action: "Discover", href: "/engagement-bridal", position: "right" },
+  { slug: "season-to-celebrate", eyebrow: "FINE JEWELRY", title: "Made to Celebrate", description: "Diamond jewelry for every celebration, large or small.", image: assets.antarctica, action: "Discover", href: "/fine-jewelry", position: "center" },
+  { slug: "rare-jewels", eyebrow: "COLORED DIAMONDS", title: "A World of Color", description: "Rare diamonds, chosen by The Jewel by Ajay.", image: assets.iceland, action: "Discover", href: "/high-jewelry", position: "center" }
 ];
 
 export const collections = [
-  { slug: "majestic-escapes", name: "Majestic Escapes", segment: "high-jewelry", caption: "A journey in rare gems", image: assets.sardinia, copy: "Celebrate the beauty of the world's most extraordinary destinations." },
-  { slug: "winston-icons", name: "Winston Icons", segment: "high-jewelry", caption: "Magnificent diamonds", image: assets.tahiti, copy: "Magnificent diamonds take center stage in the House's most iconic design motifs." },
-  { slug: "winston-cluster", name: "Winston Cluster", segment: "fine-jewelry", caption: "A House signature", image: assets.antarctica, copy: "Varying diamond cuts are paired in three-dimensional jewels full of brilliance." },
-  { slug: "lily-cluster", name: "Lily Cluster", segment: "fine-jewelry", caption: "Inspired by nature", image: assets.iceland, copy: "Sculptured designs reimagine the elegant fluidity of lilies." },
-  { slug: "engagement-rings", name: "Engagement Rings", segment: "engagement-bridal", caption: "A promise in diamonds", image: assets.romance, copy: "Rare diamonds selected for color, clarity and exceptional brilliance." },
-  { slug: "timepieces", name: "Wondrous Timepieces", segment: "timepieces", caption: "The art of time", image: assets.tahiti, copy: "A collection of exceptional timepieces, designed with precision and imagination." },
-  { slug: "winston-with-love", name: "Winston With Love", segment: "fine-jewelry", caption: "The many expressions of love", image: assets.romance, copy: "A modern expression of the House aesthetic, told in exquisite gemstones." },
-  { slug: "accessories", name: "Accessories", segment: "accessories", caption: "The finishing touch", image: assets.sardinia, copy: "A considered selection of accessories from the House of Harry Winston." }
+  { slug: "signature-diamonds", name: "Signature Diamonds", segment: "high-jewelry", caption: "Diamonds at the center", image: assets.tahiti, copy: "Designs that let a single remarkable diamond lead." },
+  { slug: "diamond-cluster", name: "Diamond Cluster", segment: "fine-jewelry", caption: "Light from every side", image: assets.antarctica, copy: "Diamonds set close together for sparkle from every angle." },
+  { slug: "with-love", name: "With Love", segment: "fine-jewelry", caption: "Made for gifting", image: assets.romance, copy: "Jewelry to give to the people you love." },
+  { slug: "engagement-rings", name: "Engagement Rings", segment: "engagement-bridal", caption: "A promise in diamonds", image: assets.ring, copy: "Diamond rings for the moment you ask." },
+  { slug: "accessories", name: "Accessories", segment: "accessories", caption: "The finishing touch", image: assets.sardinia, copy: "Accessories from The Jewel by Ajay." }
 ];
 
 export const products = [
@@ -38,8 +34,8 @@ export const products = [
 ];
 
 export const houseStory = {
-  eyebrow: "THE HOUSE OF HARRY WINSTON",
-  title: "A legacy written in diamonds",
-  description: "Since 1932, the House of Harry Winston has been recognized for the extraordinary beauty of its diamonds, its expert craftsmanship and its singular approach to design.",
+  eyebrow: "The Jewel by Ajay",
+  title: "Diamond jewelry for meaningful moments",
+  description: "The Jewel by Ajay creates diamond jewelry for life's most meaningful moments.",
   image: assets.iceland
 };

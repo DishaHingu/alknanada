@@ -1,8 +1,8 @@
-# Harry Winston demo API specification
+# The Jewel by Ajay demo API specification
 
 ## Target files
-- harry-winston/backend/src/server.js
-- harry-winston/backend/src/data.js
+- backend/src/server.js
+- backend/src/data.js
 
 ## Data
 - Public navigation structure, campaign slides, collection cards and product examples.
@@ -21,6 +21,6 @@
 - POST /api/newsletter (validate email and acknowledge locally)
 
 ## Safety and behavior
-- Do not contact Harry Winston or submit customer data externally.
+- Do not submit customer data externally.
 - Do not implement payment, checkout or real appointment booking.
 - Return JSON, sensible 400/404 status codes and CORS for the Vite dev origin.

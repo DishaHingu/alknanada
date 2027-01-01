@@ -1,3 +1,4 @@
+// Used only by the sample products below; remove together with them.
 const mediaRoot = "https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int";
 
 const image = (path) => mediaRoot + "/" + path;
@@ -6,34 +7,17 @@ export const navigation = [
   {
     label: "The House",
     href: "/the-house",
-    columns: [
-      { title: "History & Heritage", links: [
-        ["King of Diamonds", "/the-house/king-of-diamonds"],
-        ["The History of the House", "/the-house/history"],
-        ["Rare Jewels of the World", "/the-house/rare-jewels"],
-        ["Archives", "/the-house/archives"],
-        ["Jeweler to the Stars", "/the-house/jeweler-to-the-stars"],
-        ["News & Events", "/the-house/news"]
-      ] },
-      { title: "Expertise", links: [
-        ["Our Stones", "/the-house/our-stones"],
-        ["Our Craftsmanship", "/the-house/craftsmanship"],
-        ["Our Design", "/the-house/our-design"],
-        ["Watchmaking and Métiers d'Art", "/the-house/watchmaking"]
-      ] }
-    ]
+    columns: [{ title: "About Us", links: [
+      ["Our Story", "/the-house/history"],
+      ["Our Stones", "/the-house/our-stones"],
+      ["Our Craftsmanship", "/the-house/craftsmanship"]
+    ] }]
   },
   {
     label: "High Jewelry",
     href: "/high-jewelry",
     columns: [{ title: "By Collection", links: [
-      ["Majestic Escapes", "/collections/majestic-escapes"],
-      ["Talk to Me, Harry Winston", "/collections/talk-to-me"],
-      ["Marvelous Creations", "/collections/marvelous-creations"],
-      ["New York", "/collections/new-york"],
-      ["The Incredibles", "/collections/the-incredibles"],
-      ["Winston Icons", "/collections/winston-icons"],
-      ["Legacy", "/collections/legacy"]
+      ["Signature Diamonds", "/collections/signature-diamonds"]
     ] }]
   },
   {
@@ -41,12 +25,8 @@ export const navigation = [
     href: "/fine-jewelry",
     columns: [
       { title: "By Collection", links: [
-        ["Winston Cluster", "/collections/winston-cluster"],
-        ["Lily Cluster", "/collections/lily-cluster"],
-        ["Sunflower", "/collections/sunflower"],
-        ["Forget-Me-Not", "/collections/forget-me-not"],
-        ["Classics", "/collections/classics"],
-        ["Winston Gates", "/collections/winston-gates"]
+        ["Diamond Cluster", "/collections/diamond-cluster"],
+        ["With Love", "/collections/with-love"]
       ] },
       { title: "By Category", links: [
         ["Necklaces and Pendants", "/category/necklaces"],
@@ -61,31 +41,16 @@ export const navigation = [
     label: "Engagement and Bridal",
     href: "/engagement-bridal",
     columns: [{ title: "Engagement & Bridal", links: [
-      ["Engagement Rings", "/engagement-rings"],
-      ["Wedding Bands", "/wedding-bands"],
-      ["Wedding Day Jewels", "/wedding-day-jewels"],
-      ["The Winston Bridal Guide", "/bridal-guide"],
-      ["From Our Hands to Yours", "/from-our-hands"]
-    ] }]
-  },
-  {
-    label: "Watches",
-    href: "/timepieces",
-    columns: [{ title: "By Collection", links: [
-      ["High Jewelry Timepieces", "/timepieces/high-jewelry"],
-      ["Ocean", "/timepieces/ocean"],
-      ["Emerald", "/timepieces/emerald"],
-      ["Avenue", "/timepieces/avenue"],
-      ["Premier", "/timepieces/premier"],
-      ["Midnight", "/timepieces/midnight"],
-      ["Harry Winston Moments", "/timepieces/moments"]
+      ["Engagement Rings", "/engagement-bridal/engagement-rings"],
+      ["Wedding Bands", "/engagement-bridal/wedding-bands"],
+      ["Wedding Day Jewels", "/engagement-bridal/wedding-day-jewels"],
+      ["Bridal Guide", "/engagement-bridal/bridal-guide"]
     ] }]
   },
   {
     label: "Services",
     href: "/services",
     columns: [{ title: "Client Services", links: [
-      ["Salon Locator", "/salon-locator"],
       ["Schedule an Appointment", "/appointment"],
       ["Request Assistance", "/assistance"],
       ["Explore our Catalogs", "/catalogs"],
@@ -96,72 +61,20 @@ export const navigation = [
 ];
 
 export const campaigns = [
-  {
-    slug: "art-of-giving",
-    eyebrow: "A GIFT TO TREASURE",
-    title: "The Art of Giving",
-    description: "Celebrate those closest to you with exceptional jewels and timepieces they can treasure for a lifetime.",
-    cta: "Discover",
-    href: "/high-jewelry",
-    image: image("/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_sardinia_1d.jpg?rev=65448f77f5c9413194e6cf98ae829ca1"),
-    imageAlt: "Exceptional high jewelry by Harry Winston",
-    position: "center"
-  },
-  {
-    slug: "enduring-romance",
-    eyebrow: "CELEBRATE LOVE",
-    title: "An Enduring Romance",
-    description: "Find exceptional jewels to celebrate the season of romance.",
-    cta: "Discover",
-    href: "/engagement-bridal",
-    image: image("/high-jewelry/winston-with-love/endless-love-necklace/prod_wwl_purple_a.png?rev=1be9cb971f5f4285b567834a21baeef1"),
-    imageAlt: "Endless Love diamond and ruby necklace",
-    position: "center"
-  },
-  {
-    slug: "wondrous-timepieces",
-    eyebrow: "HARRY WINSTON TIMEPIECES",
-    title: "Wondrous Timepieces",
-    description: "Give the gift of timeless elegance.",
-    cta: "Discover",
-    href: "/timepieces",
-    image: image("/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_tahiti_1d.jpg?rev=924e57b532964c80848e7b12d1c67783"),
-    imageAlt: "Harry Winston timepiece and high jewelry",
-    position: "center"
-  },
-  {
-    slug: "season-to-celebrate",
-    eyebrow: "A HOUSE ICON",
-    title: "A Season to Celebrate",
-    description: "The iconic Cluster Collection is inspired by the snow glistening on a holly wreath. Leaves of diamonds nestled into organic arrangements create the collection’s enduring elegance.",
-    cta: "Discover",
-    href: "/collections/winston-cluster",
-    image: image("/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_antartica_1d.jpg?rev=56e4eb249b544f0ea6315fb7efb08377"),
-    imageAlt: "Diamond jewels inspired by winter",
-    position: "center"
-  },
-  {
-    slug: "rare-jewels",
-    eyebrow: "THE HOUSE OF HARRY WINSTON",
-    title: "Rare Jewels of the World",
-    description: "Discover Harry Winston Rare Jewels of the World.",
-    cta: "Discover",
-    href: "/the-house/rare-jewels",
-    image: image("/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_iceland_1d.jpg?rev=0e674187f7b240ffbb0add7dc5f1c151"),
-    imageAlt: "Rare high jewelry from Harry Winston",
-    position: "center"
-  }
+  { slug: "art-of-giving", eyebrow: "THE JEWEL BY AJAY", title: "The Joy of Giving", description: "Choose a diamond jewel to mark a day worth remembering.", cta: "Discover", href: "/high-jewelry", image: "/jewelry-collection-banner.png", imageAlt: "Diamond rings, bracelet, pendant and earrings", position: "center" },
+  { slug: "enduring-romance", eyebrow: "ENGAGEMENT AND BRIDAL", title: "A Promise in Diamonds", description: "Find a ring that tells your story.", cta: "Discover", href: "/engagement-bridal", image: "/ring-hero-banner.png", imageAlt: "Diamond ring", position: "center" },
+  { slug: "signature-diamonds", eyebrow: "HIGH JEWELRY", title: "Signature Diamonds", description: "Designs that let a single remarkable diamond lead.", cta: "Discover", href: "/collections/signature-diamonds", image: "/blue-diamond.png", imageAlt: "Blue diamond", position: "center" },
+  { slug: "season-to-celebrate", eyebrow: "FINE JEWELRY", title: "Made to Celebrate", description: "Diamond jewelry for every celebration, large or small.", cta: "Discover", href: "/collections/diamond-cluster", image: "/bracelet-hero-banner.png", imageAlt: "Diamond bracelet", position: "center" },
+  { slug: "rare-jewels", eyebrow: "COLORED DIAMONDS", title: "A World of Color", description: "Rare diamonds, chosen by The Jewel by Ajay.", cta: "Discover", href: "/high-jewelry", image: "/pink-diamond.png", imageAlt: "Pink diamond", position: "center" }
 ];
 
 export const collections = [
-  { slug: "majestic-escapes", name: "Majestic Escapes", segment: "high-jewelry", eyebrow: "HIGH JEWELRY", description: "Inspired by the world's most captivating destinations, a bejeweled journey from pristine beaches to snow-capped mountains.", image: campaigns[0].image, imageAlt: "Harry Winston Majestic Escapes jewels" },
-  { slug: "winston-icons", name: "Winston Icons", segment: "high-jewelry", eyebrow: "HIGH JEWELRY", description: "Magnificent diamonds take center stage in the House's most iconic design motifs.", image: campaigns[4].image, imageAlt: "Harry Winston iconic diamonds" },
-  { slug: "winston-cluster", name: "Winston Cluster", segment: "fine-jewelry", eyebrow: "FINE JEWELRY", description: "Varying diamond cuts are paired together in three-dimensional jewels full of brilliance.", image: campaigns[3].image, imageAlt: "Harry Winston Winston Cluster diamond necklace" },
-  { slug: "lily-cluster", name: "Lily Cluster", segment: "fine-jewelry", eyebrow: "FINE JEWELRY", description: "Sculptured designs reimagine the elegant fluidity of lilies as they take shape.", image: campaigns[4].image, imageAlt: "Harry Winston Lily Cluster jewelry" },
-  { slug: "engagement-rings", name: "Engagement Rings", segment: "bridal", eyebrow: "ENGAGEMENT & BRIDAL", description: "Rare diamonds, expertly set in platinum, to create a superlative jewel that shines with maximum brilliance.", image: campaigns[1].image, imageAlt: "Harry Winston bridal jewelry" },
-  { slug: "wedding-bands", name: "Wedding Bands", segment: "bridal", eyebrow: "ENGAGEMENT & BRIDAL", description: "A tribute to the House's enduring love affair with the world's most incredible diamonds.", image: campaigns[1].image, imageAlt: "Harry Winston wedding bands" },
-  { slug: "timepieces", name: "Wondrous Timepieces", segment: "timepieces", eyebrow: "TIMEPIECES", description: "A collection of exceptional timepieces, where technical artistry meets timeless elegance.", image: campaigns[2].image, imageAlt: "Harry Winston timepiece" },
-  { slug: "accessories", name: "Accessories", segment: "accessories", eyebrow: "ACCESSORIES", description: "Explore refined accessories from the House of Harry Winston.", image: campaigns[3].image, imageAlt: "Harry Winston collection" }
+  { slug: "signature-diamonds", name: "Signature Diamonds", segment: "high-jewelry", eyebrow: "HIGH JEWELRY", description: "Designs that let a single remarkable diamond lead.", image: "/blue-diamond.png", imageAlt: "Blue diamond" },
+  { slug: "diamond-cluster", name: "Diamond Cluster", segment: "fine-jewelry", eyebrow: "FINE JEWELRY", description: "Diamonds set close together for sparkle from every angle.", image: "/bracelet-hero-banner.png", imageAlt: "Diamond bracelet" },
+  { slug: "with-love", name: "With Love", segment: "fine-jewelry", eyebrow: "FINE JEWELRY", description: "Jewelry to give to the people you love.", image: "/necklace-hero-banner.png", imageAlt: "Diamond bow necklace" },
+  { slug: "engagement-rings", name: "Engagement Rings", segment: "engagement-bridal", eyebrow: "ENGAGEMENT & BRIDAL", description: "Diamond rings for the moment you ask.", image: "/ring-hero-banner.png", imageAlt: "Diamond ring" },
+  { slug: "wedding-bands", name: "Wedding Bands", segment: "engagement-bridal", eyebrow: "ENGAGEMENT & BRIDAL", description: "Bands made to be worn every day.", image: "/jewelry-collection-banner.png", imageAlt: "Diamond jewelry" },
+  { slug: "accessories", name: "Accessories", segment: "accessories", eyebrow: "ACCESSORIES", description: "Accessories from The Jewel by Ajay.", image: "/jewelry-collection-banner.png", imageAlt: "Diamond jewelry" }
 ];
 
 export const products = [
@@ -222,12 +135,6 @@ export const products = [
   }
 ];
 
+// Add The Jewel by Ajay's showrooms here: { id, name, city, country, region }
 export const salons = [
-  { id: "new-york", name: "New York Salon", city: "New York", country: "United States", region: "North America" },
-  { id: "beverly-hills", name: "Beverly Hills Salon", city: "Beverly Hills", country: "United States", region: "North America" },
-  { id: "london", name: "London Salon", city: "London", country: "United Kingdom", region: "Europe" },
-  { id: "paris", name: "Paris Salon", city: "Paris", country: "France", region: "Europe" },
-  { id: "geneva", name: "Geneva Salon", city: "Geneva", country: "Switzerland", region: "Europe" },
-  { id: "tokyo", name: "Tokyo Salon", city: "Tokyo", country: "Japan", region: "Asia Pacific" },
-  { id: "singapore", name: "Singapore Salon", city: "Singapore", country: "Singapore", region: "Asia Pacific" }
 ];

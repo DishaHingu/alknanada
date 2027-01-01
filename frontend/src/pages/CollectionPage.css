@@ -1,72 +1,15 @@
 /* CollectionPage styles */
-
-.collection-intro {
-  padding-top: 95px;
-  padding-bottom: 100px;
-}
-
-.collection-large-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 34px 23px;
-}
-
-.collection-large-grid .collection-image {
-  aspect-ratio: 1/1.07;
-}
-
-.collection-products {
-  padding-top: 75px;
-  padding-bottom: 100px;
-  border-top: 1px solid #eee;
-}
-
-.collection-prompt {
-  padding: 81px 24px 86px;
-  text-align: center;
-  background: var(--cream);
-}
-
-.collection-prompt h2 {
-  font-size: clamp(35px,4vw,51px);
-  color: var(--navy);
-  margin: 13px 0;
-}
-
-.collection-prompt p {
-  font-size: 12px;
-  max-width: 560px;
-  margin: 0 auto 21px;
-}
-
-.collection-prompt .text-link {
-  margin: auto;
-}
-
-.collection-detail-page .collection-prompt {
-  margin-top: 0;
-}
-
-@media (max-width:760px) {
-  .collection-intro {
-    padding-top: 68px;
-    padding-bottom: 75px;
-  }
-  .collection-large-grid {
-    grid-template-columns: repeat(2,1fr);
-    gap: 25px 12px;
-  }
-  .collection-products {
-    padding-top: 58px;
-    padding-bottom: 65px;
-  }
-  .collection-prompt {
-    padding: 62px 22px;
-  }
-}
-
-@media (max-width:390px) {
-  .collection-large-grid {
-    gap: 20px 9px;
-  }
+.collection-intro { padding-block: clamp(60px, 7vw, 100px); }
+.collection-large-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 22px; }
+/* One or two collections still fill the row */
+.collection-large-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collection-large-grid:has(> :nth-child(2):last-child) .collection-image { aspect-ratio: 1 / .9; }
+.collection-large-grid > :only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; background: var(--cream); }
+.collection-large-grid > :only-child .collection-image { aspect-ratio: 1.4; }
+.collection-large-grid > :only-child .collection-card-copy { padding: 30px clamp(24px, 5vw, 80px); }
+.collection-large-grid > :only-child h3 { margin: 6px 0 14px; font-size: clamp(32px, 4vw, 50px); }
+.collection-products { padding-bottom: clamp(64px, 7vw, 100px); }
+@media (max-width: 760px) {
+  .collection-large-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
+  .collection-large-grid > :only-child { grid-template-columns: minmax(0, 1fr); }
 }

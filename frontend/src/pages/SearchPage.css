@@ -1,13 +1,2 @@
 /* SearchPage styles */
-
-.search-results {
-  padding-top: 70px;
-  padding-bottom: 100px;
-}
-
-@media (max-width:760px) {
-  .search-results {
-    padding-top: 50px;
-    padding-bottom: 70px;
-  }
-}
+.search-results { padding-block: clamp(40px, 5vw, 70px) clamp(64px, 7vw, 100px); }

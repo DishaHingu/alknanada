@@ -1,13 +1,13 @@
 {
-  "name": "harry-winston-storefront",
+  "name": "jewel-by-ajay-storefront",
   "private": true,
   "version": "1.0.0",
   "workspaces": ["frontend", "backend"],
   "scripts": {
-    "dev": "concurrently -k -n api,web -c blue,white \"npm run dev --workspace @harry-winston/backend\" \"npm run dev --workspace @harry-winston/frontend\"",
-    "build": "npm run build --workspace @harry-winston/frontend",
-    "start": "npm run start --workspace @harry-winston/backend",
-    "preview": "npm run preview --workspace @harry-winston/frontend"
+    "dev": "concurrently -k -n api,web -c blue,white \"npm run dev --workspace @jewel-by-ajay/backend\" \"npm run dev --workspace @jewel-by-ajay/frontend\"",
+    "build": "npm run build --workspace @jewel-by-ajay/frontend",
+    "start": "npm run start --workspace @jewel-by-ajay/backend",
+    "preview": "npm run preview --workspace @jewel-by-ajay/frontend"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

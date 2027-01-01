@@ -1,20 +1,41 @@
 /* styles styles */
 
 :root {
-  font-family: FranklinGothic, 'Franklin Gothic', Arial, Helvetica, sans-serif;
-  color: #20232c;
-  background: #fff;
   --navy: #061a35;
   --blue: #0c2b54;
+  --dark: #050506;
+  --wine: #5a0f22;
+  --gold: #7d6022;
+  --gold-light: #d6b676;
+  --ink: #1c2533;
+  --muted: #59616d;
+  --cream: #f6f4ef;
+  --line: #dcd9d1;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: Jost, "Century Gothic", Arial, sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --gut: max(16px, 4vw);
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #fff;
+  text-rendering: optimizeLegibility;
+}
+
+/* The admin area keeps its own type. */
+.admin-app, .admin-login {
   --gold: #b49a68;
-  --ink: #20232c;
   --muted: #74777e;
   --cream: #f7f6f2;
   --line: #d9d9d6;
   --serif: Cochin, 'Baskerville Old Face', 'Cormorant Garamond', Georgia, serif;
   --sans: FranklinGothic, 'Franklin Gothic', Arial, Helvetica, sans-serif;
-  font-synthesis: weight style;
-  text-rendering: optimizeLegibility;
+  --heading: 400;
+  font-family: var(--sans);
+  font-size: 15px;
+}
+
+@keyframes site-rise {
+  from { opacity: 0; transform: translateY(24px); }
 }
 
 * {
@@ -30,8 +51,8 @@ body {
   min-width: 320px;
   background: #fff;
   color: var(--ink);
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
 button,input,select {
@@ -52,17 +73,15 @@ button {
 }
 
 .page-shell {
-  width: min(1280px,calc(100% - 80px));
+  width: min(1400px, 100% - 2 * var(--gut));
   margin-inline: auto;
 }
 
 .eyebrow {
   display: block;
-  font-size: 9px;
-  letter-spacing: .21em;
-  font-weight: 600;
-  line-height: 1.5;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--gold);
 }
 
@@ -72,8 +91,9 @@ h1,h2,h3,p {
 
 h1,h2,h3 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: var(--heading, 600);
   line-height: 1.08;
+  text-wrap: balance;
 }
 
 h1 {
@@ -85,7 +105,7 @@ h2 {
 }
 
 p {
-  color: #666b73;
+  color: var(--muted);
 }
 
 img {
@@ -140,23 +160,8 @@ svg {
   margin-bottom: 25px;
 }
 
-.hw-language-select {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.hw-language-select select {
-  border: 0;
-  background: #071b38;
-  color: #e5e8ed;
-  font-size: 8px;
-}
 
 @media (max-width:760px) {
-  .page-shell {
-    width: calc(100% - 38px);
-  }
   .not-found {
     padding-block: 90px;
   }

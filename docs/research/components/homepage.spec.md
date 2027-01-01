@@ -1,7 +1,6 @@
-# Harry Winston homepage specification
+# The Jewel by Ajay homepage specification
 
 ## Reference
-- URL: https://www.harrywinston.com/en
 - Page content inspected on 27 November 2026.
 - Required route: /
 - Interaction model: timed and click-controlled hero; hover/click mega navigation; search submit; newsletter submit; campaign and category navigation.
@@ -11,7 +10,7 @@
 2. Main nav: The House, High Jewelry, Fine Jewelry, Engagement and Bridal, Watches, Accessories, Services.
 3. Quick links: Salon Locator, Schedule an Appointment, Request Assistance, Explore our Catalog.
 4. Campaign carousel: The Art of Giving; An Enduring Romance; Wondrous Timepieces; A Season to Celebrate; Rare Jewels of the World.
-5. Salon finder / “Find My Harry Winston”.
+5. Salon finder / “Visit The Jewel by Ajay”.
 6. Newsletter sign-up.
 7. Footer services, corporate, legal, language and social links.
 
@@ -28,11 +27,7 @@
 - Newsletter submit sends an address to the local demo API and displays success or validation feedback.
 
 ## Assets
-- Prefer original public Harry Winston CDN images. Known image resources from live product pages:
-  - https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int/high-jewelry/winston-with-love/endless-love-necklace/prod_wwl_purple_a.png?rev=1be9cb971f5f4285b567834a21baeef1
-  - https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int/high-jewelry/winston-with-love/endless-love-necklace/prod_wwl_purple_b.png?rev=c5df54eafe6b497fa6c1a3a83bf94c98
-  - https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_sardinia_1d.jpg?rev=65448f77f5c9413194e6cf98ae829ca1
-  - https://www.harrywinston.com/-/media/project/harry-winston/corporate/harry-winston-int/high-jewelry/majestic-escapes-by-harry-winston/plp/quote_me26_tahiti_1d.jpg?rev=924e57b532964c80848e7b12d1c67783
+- Use only The Jewel by Ajay's own images.
 - Browser screenshots and image download are unavailable in this environment; assets may be referenced remotely from the public CDN.
 
 ## Extraction limitation

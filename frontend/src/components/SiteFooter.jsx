@@ -1,38 +1,29 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./SiteFooter.css";
-import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 const footerGroups = [
-  { title: "Services", links: [["Schedule an Appointment", "/appointment"], ["Request Assistance", "/assistance"], ["Subscribe to Newsletters", "/#newsletter"], ["Explore our Catalogs", "/catalogs"], ["Salon Locator", "/salon-locator"]] },
-  { title: "Corporate", links: [["Careers", "/the-house/careers"], ["Philanthropy", "/the-house/philanthropy"]] },
-  { title: "Legal Terms", links: [["Terms of Use", "/legal/terms"], ["Privacy Policy", "/legal/privacy"], ["Cookie Notice", "/legal/cookies"], ["Supply Chain", "/legal/supply-chain"], ["Accessibility", "/legal/accessibility"]] }
+  { title: "Services", links: [["Schedule an Appointment", "/appointment"], ["Request Assistance", "/assistance"], ["Subscribe to Newsletters", "/#newsletter"], ["Explore our Catalogs", "/catalogs"]] },
+  { title: "Legal Terms", links: [["Terms of Use", "/legal/terms"], ["Privacy Policy", "/legal/privacy"], ["Cookie Notice", "/legal/cookies"], ["Accessibility", "/legal/accessibility"]] }
 ];
 
-const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/harrywinston/", Icon: Instagram },
-  { label: "Facebook", href: "https://www.facebook.com/harrywinston/", Icon: Facebook },
-  { label: "YouTube", href: "https://www.youtube.com/user/harrywinston", Icon: Youtube },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/harry-winston/", Icon: Linkedin }
-];
+// Add The Jewel by Ajay's own profiles here, for example:
+// { label: "Instagram", href: "https://www.instagram.com/your-account/", Icon: Instagram }
+const socialLinks = [];
 
 const exploreLinks = [
-  ["New York Collection by Harry Winston", "/collections/new-york"],
-  ["Diamond Jewelry & Luxury Watches", "/fine-jewelry"],
-  ["Legacy, Craftsmanship and Rare Jewel Heritage", "/the-house"]
+  ["High Jewelry", "/high-jewelry"],
+  ["Fine Jewelry", "/fine-jewelry"],
+  ["Engagement and Bridal", "/engagement-bridal"],
+  ["Our Story", "/the-house"]
 ];
 
 export default function SiteFooter() {
   return (
     <footer className="hw-site-footer">
       <div className="hw-footer-shell">
-        <div className="hw-footer-brandbar">
-          <Link to="/" aria-label="The Jewel by Ajay home">THE JEWEL BY AJAY</Link>
-          <img className="hw-ajay-logo" src="/jewel-by-ajay-logo.png" alt="The Jewel by Ajay" />
-        </div>
-
-        <div className="hw-footer-language">
-          <span>Change Language :</span>
-          <span className="hw-footer-language-current">ENGLISH</span>
+        <div className="hw-footer-brand">
+          <Link to="/"><img src="/home/logo-white.png" alt="The Jewel by Ajay home" /></Link>
+          <p>Diamond jewelry for life's most meaningful moments.</p>
         </div>
 
         <div className="hw-footer-columns">
@@ -42,22 +33,20 @@ export default function SiteFooter() {
               {group.links.map(([label, to]) => <Link to={to} key={label}>{label}</Link>)}
             </div>
           ))}
-          <div className="hw-footer-group hw-footer-follow">
+          <div className="hw-footer-group">
+            <h2>Explore</h2>
+            {exploreLinks.map(([label, to]) => <Link to={to} key={label}>{label}</Link>)}
+          </div>
+          {socialLinks.length > 0 && <div className="hw-footer-group hw-footer-follow">
             <h2>Follow Us</h2>
             <div className="hw-social-links">
               {socialLinks.map(({ label, href, Icon }) => <a href={href} aria-label={label} target="_blank" rel="noreferrer" key={label}><Icon size={20} /></a>)}
             </div>
-          </div>
-        </div>
-
-        <div className="hw-footer-explore">
-          <h2>Explore More</h2>
-          <div>{exploreLinks.map(([label, to]) => <Link to={to} key={label}>{label}</Link>)}</div>
+          </div>}
         </div>
 
         <div className="hw-footer-bottom">
           <span>The Jewel by Ajay</span>
-          <span>ICP number 沪ICP备17030601号-1</span>
         </div>
       </div>
     </footer>
