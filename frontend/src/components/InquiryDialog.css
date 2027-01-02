@@ -1,18 +1,18 @@
-.inquiry-dialog { width: min(520px, 100% - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; border: 0; background: #fff; color: var(--ink); }
+.inquiry-dialog { width: min(520px, 100% - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 .inquiry-dialog[open] { animation: site-rise .5s var(--ease); }
-.inquiry-dialog::backdrop { background: #050506b3; }
+.inquiry-dialog::backdrop { background: #000000b3; }
 .inquiry-dialog-body { position: relative; padding: clamp(24px, 5vw, 40px); }
-.inquiry-dialog h2 { margin: 0 44px 18px 0; color: var(--navy); font-size: 34px; }
-.inquiry-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--navy); cursor: pointer; }
+.inquiry-dialog h2 { margin: 0 44px 18px 0; color: var(--head); font-size: 34px; }
+.inquiry-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--head); cursor: pointer; }
 .inquiry-piece { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .inquiry-piece > div { flex: none; width: 68px; height: 68px; overflow: hidden; background: var(--cream); }
 .inquiry-piece p { margin: 0; }
 .inquiry-piece strong, .inquiry-piece span { display: block; }
-.inquiry-piece strong { color: var(--navy); font-weight: 500; }
+.inquiry-piece strong { color: var(--head); font-weight: 500; }
 .inquiry-piece span { color: var(--muted); font-size: 15px; }
 .inquiry-dialog form { display: grid; gap: 14px; }
 .inquiry-dialog label { display: grid; gap: 5px; font-size: 15px; }
-.inquiry-dialog :is(input, textarea) { width: 100%; padding: 11px 12px; border: 1px solid #8a8f98; border-radius: 0; background: #fff; color: var(--ink); font: 17px var(--sans); }
+.inquiry-dialog :is(input, textarea) { width: 100%; padding: 11px 12px; border: 1px solid #7f84a8; border-radius: 0; background: #000; color: var(--ink); font: 17px var(--sans); }
 .inquiry-dialog textarea { resize: vertical; }
-.inquiry-error { margin: 0; color: #a3271d; }
+.inquiry-error { margin: 0; color: #ff9d92; }
 .inquiry-dialog .hw-button { width: 100%; margin-top: 6px; }

@@ -1,14 +1,13 @@
-.newsletter-signup { padding: clamp(60px, 7vw, 100px) var(--gut); background: #f6f4ef; text-align: center; }
-.newsletter-signup h2 { margin: 0 0 12px; color: var(--navy); }
+.newsletter-signup { padding: clamp(60px, 7vw, 100px) var(--gut); background: var(--dark); text-align: center; }
+.newsletter-signup h2 { margin: 0 0 12px; color: var(--head); }
 .newsletter-signup > p { margin: 0; }
-.newsletter-signup-form { display: flex; gap: 12px; max-width: 590px; margin: 28px auto 0; }
-.newsletter-signup-form input { flex: 1; min-width: 0; min-height: 52px; padding: 0 18px; border: 1px solid var(--navy); border-radius: 0; background: #fff; color: var(--ink); }
-.newsletter-signup-form button { min-height: 52px; padding: 0 30px; border: 1px solid var(--navy); background: var(--navy); color: #fff; font-weight: 500; cursor: pointer; transition: background .3s, color .3s; }
-.newsletter-signup-form button:hover:not(:disabled) { background: transparent; color: var(--navy); }
+.newsletter-signup-form { display: flex; gap: 0; border-bottom: 1px solid #ffffff73; max-width: 590px; margin: 28px auto 0; }
+.newsletter-signup-form input { flex: 1; min-width: 0; min-height: 52px; padding: 0 4px; border: 0; border-radius: 0; background: none; color: var(--ink); }
+.newsletter-signup-form button { min-height: 52px; padding: 0 4px 0 24px; border: 0; background: none; color: #fff; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: color .3s; }
+.newsletter-signup-form button:hover:not(:disabled) { color: var(--gold-light); }
 .newsletter-signup-form button:disabled { opacity: .6; cursor: wait; }
-.newsletter-signup .newsletter-signup-status { margin-top: 14px; color: var(--navy); }
+.newsletter-signup .newsletter-signup-status { margin-top: 14px; color: var(--head); }
 .newsletter-signup-ornament { display: none; }
-@media (max-width: 480px) { .newsletter-signup-form { flex-direction: column; } .newsletter-signup-form input { flex: none; } }
 
 /* The form unfolds from its center as it scrolls into view. Older browsers show it at once. */
 @media (prefers-reduced-motion: no-preference) {

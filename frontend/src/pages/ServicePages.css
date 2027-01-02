@@ -1,6 +1,6 @@
 /* ServicePages styles */
 .house-article-copy { max-width: 760px; padding-block: clamp(60px, 7vw, 100px); }
-.house-article-copy h2 { margin: 8px 0 22px; color: var(--navy); }
+.house-article-copy h2 { margin: 8px 0 22px; color: var(--head); }
 .house-article-copy p { margin-bottom: 18px; font-size: 18px; }
 .house-article-cta > svg { color: #ecd6a6; }
 .house-article-cta .text-link { margin-top: 14px; }
@@ -8,24 +8,24 @@
 .service-intro { padding-top: clamp(60px, 7vw, 100px); }
 .salon-search { padding-block: clamp(60px, 7vw, 100px); }
 .salon-search-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 24px 40px; margin-bottom: 35px; }
-.salon-search-head h2 { margin: 6px 0 10px; color: var(--navy); }
+.salon-search-head h2 { margin: 6px 0 10px; color: var(--head); }
 .salon-search-head p { margin: 0; }
 .salon-filter { width: min(330px, 100%); display: grid; gap: 7px; }
-.salon-filter input, .service-form input, .service-form select { width: 100%; height: 54px; padding: 0 16px; border: 1px solid #a9adb4; border-radius: 0; background: #fff; color: var(--ink); }
-.salon-filter input:focus, .service-form input:focus, .service-form select:focus { border-color: var(--navy); }
+.salon-filter input, .service-form input, .service-form select { width: 100%; height: 54px; padding: 0 16px; border: 1px solid #7f84a8; border-radius: 0; background: var(--panel); color: var(--ink); }
+.salon-filter input:focus, .service-form input:focus, .service-form select:focus { border-color: #fff; }
 .salon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
 .salon-card { padding: 26px; background: var(--cream); }
 .salon-card > svg { margin-bottom: 10px; color: var(--gold); }
-.salon-card h3 { margin: 4px 0; color: var(--navy); font-size: 29px; }
+.salon-card h3 { margin: 4px 0; color: var(--head); font-size: 29px; }
 .salon-card p { margin: 0 0 16px; }
-.salon-card a, .service-link-grid a { display: flex; align-items: center; gap: 8px; width: max-content; border-bottom: 1px solid var(--gold); color: var(--navy); font-weight: 500; }
+.salon-card a, .service-link-grid a { display: flex; align-items: center; gap: 8px; width: max-content; border-bottom: 1px solid var(--gold); color: var(--head); font-weight: 500; }
 
 .request-section { display: grid; grid-template-columns: .85fr 1fr; gap: clamp(36px, 8vw, 130px); padding-block: clamp(60px, 7vw, 100px); }
-.request-aside h2 { margin: 8px 0 16px; color: var(--navy); }
+.request-aside h2 { margin: 8px 0 16px; color: var(--head); }
 .request-aside p { max-width: 42ch; }
 .service-note { display: flex; align-items: center; gap: 9px; color: var(--muted); }
 .service-form { display: grid; gap: 20px; min-width: 0; }
-.service-form label { display: grid; gap: 7px; color: var(--navy); font-weight: 500; }
+.service-form label { display: grid; gap: 7px; color: var(--head); font-weight: 500; }
 .service-form input { font-weight: 400; }
 .service-form p { margin: 0; }
 .service-form small { color: var(--muted); font-size: 14px; }
@@ -33,11 +33,11 @@
 .catalog-feature { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(30px, 7vw, 110px); padding-block: clamp(60px, 7vw, 100px); }
 .catalog-image { height: clamp(340px, 38vw, 540px); overflow: hidden; background: var(--dark); }
 .catalog-image .photo { object-position: 82% 50%; }
-.catalog-feature h2 { margin: 8px 0 14px; color: var(--navy); }
+.catalog-feature h2 { margin: 8px 0 14px; color: var(--head); }
 
 .service-link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; padding-bottom: clamp(64px, 7vw, 100px); }
 .service-link-grid article { padding: 32px; background: var(--cream); }
-.service-link-grid h2 { margin: 6px 0 10px; color: var(--navy); font-size: 32px; }
+.service-link-grid h2 { margin: 6px 0 10px; color: var(--head); font-size: 32px; }
 .service-link-grid p { margin: 0 0 18px; }
 
 @media (max-width: 760px) {

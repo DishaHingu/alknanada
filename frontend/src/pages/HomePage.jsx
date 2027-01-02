@@ -15,10 +15,10 @@ const defaultBanners = [
 
 const types = [
   { name: "Rings", href: "/category/rings", image: "ring.jpg", position: "76% 40%", size: "auto 105%", background: "#020a24" },
-  { name: "Necklaces", href: "/category/necklaces", image: "necklace.webp", position: "50% 78%", size: "auto 128%", background: "radial-gradient(#8d1f38,#430a18)" },
+  { name: "Necklaces", href: "/category/necklaces", image: "necklace.webp", position: "50% 78%", size: "auto 128%", background: "radial-gradient(#23279c,#07082f)" },
   { name: "Bracelets", href: "/category/bracelets", image: "bracelet-dark.jpg", position: "81% 100%", size: "auto 125%", background: "#050403" },
   { name: "Engagement rings", href: "/engagement-bridal", image: "collection.jpg", position: "53% 42%", size: "auto 135%", background: "#0a1220" },
-  { name: "Colored diamonds", href: "/high-jewelry", image: "gem-pink.webp", position: "50% 50%", size: "82%", background: "#f3cdd3" }
+  { name: "Colored diamonds", href: "/high-jewelry", image: "gem-pink.webp", position: "50% 50%", size: "82%", background: "radial-gradient(#7d4a86,#0c0e5f)" }
 ];
 
 const gems = [

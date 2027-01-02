@@ -1,11 +1,6 @@
 /* HomePage styles. Everything is scoped to .home-page. */
 
 .home-page {
-  --dark: #050506;
-  --wine: #5a0f22;
-  --gold: #d6b676;
-  --ink: #1c2533;
-  --soft: #59616d;
   --serif: "Cormorant Garamond", Georgia, serif;
   --ease: cubic-bezier(.2,.7,.2,1);
   --gut: max(16px, 4vw);
@@ -13,7 +8,7 @@
   font: 17px/1.6 Jost, "Century Gothic", Arial, sans-serif;
 }
 .home-page h1, .home-page h2, .home-page h3 { margin: 0; font-weight: 600; line-height: 1.05; text-wrap: balance; }
-.home-page h2 { color: var(--navy); font-size: clamp(34px, 4.2vw, 52px); }
+.home-page h2 { color: var(--head); font-size: clamp(34px, 4.2vw, 52px); }
 .home-page p { margin: 0; color: inherit; }
 .home-page section { position: relative; }
 .home-page button { font: inherit; color: inherit; cursor: pointer; }
@@ -66,8 +61,8 @@
 
 .home-page .hp-hero {
   position: relative;
-  height: min(82svh,820px);
-  min-height: 560px;
+  /* Fills the screen below the 136px header. */
+  height: clamp(540px,calc(100svh - 136px),1100px);
   overflow: hidden;
   container-type: size;
   background: #020a24;
@@ -108,11 +103,12 @@
 }
 
 .home-page .hp-s3 {
-  background: radial-gradient(circle at 70% 42%,#2b2620,#0b0a0a 48%,#050506);
+  background: radial-gradient(circle at 70% 42%,#2b2620,#0b0a0a 48%,#000000);
   color: #fff;
 }
 
 .home-page .hp-s4 {
+  --navy: #061a35;
   background: #a5cdf1;
   color: var(--navy);
 }
@@ -191,7 +187,7 @@
 .home-page .hp-copy {
   position: absolute;
   z-index: 2;
-  left: max(var(--gut),calc((100cqw - 1400px)/2 + var(--gut)));
+  left: var(--gut);
   top: 47%;
   translate: 0 -50%;
   width: min(470px,42%);
@@ -207,6 +203,12 @@
   margin: 18px 0 28px;
   font-size: 18px;
   max-width: 36ch;
+}
+
+.home-page .hp-copy .hp-btn {
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
 }
 
 .home-page .hp-on .hp-copy>* {
@@ -239,14 +241,18 @@
 .home-page .hp-tabs {
   position: absolute;
   z-index: 5;
-  right: var(--gut);
-  bottom: 26px;
+  inset: auto 0 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: #050506cc;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 56px calc(var(--gut) - 12px) 14px;
+  background: linear-gradient(transparent,#000000d9);
   color: #fff;
-  padding: 4px 10px;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .home-page .hp-tabs button {
@@ -256,6 +262,9 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0 12px;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  pointer-events: auto;
 }
 
 .home-page .hp-tabs [data-i]::after {
@@ -268,6 +277,13 @@
   background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+/* The pale blue banner gets a pale strip with navy text. */
+.home-page .hp-s4.hp-on ~ .hp-tabs {
+  --gold: var(--navy);
+  background: linear-gradient(transparent,#dcedfdf2 60%);
+  color: var(--navy);
 }
 
 .home-page .hp-tabs .hp-on::after {
@@ -310,15 +326,15 @@
 .home-page .hp-arrows button {
   width: 48px;
   height: 48px;
-  border: 1px solid var(--navy);
+  border: 1px solid #ffffff73;
   background: none;
   font-size: 20px;
   transition: .3s;
 }
 
 .home-page .hp-arrows button:hover {
-  background: var(--navy);
-  color: #fff;
+  background: #fff;
+  color: var(--navy);
 }
 
 .home-page .hp-row {
@@ -369,7 +385,7 @@
   display: flex;
   justify-content: space-between;
   font: 600 25px/1.2 var(--serif);
-  color: var(--navy);
+  color: var(--head);
   padding-top: 14px;
 }
 
@@ -384,7 +400,7 @@
 .home-page .hp-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--dark);
+  background: var(--glow);
   color: #fff;
 }
 
@@ -434,7 +450,7 @@
   z-index: 1;
   padding: 110px 20px 34px;
   width: 100%;
-  background: linear-gradient(transparent,#04122ad9 62%);
+  background: linear-gradient(transparent,#05062ed9 62%);
 }
 
 .home-page .hp-twin h3 {
@@ -505,8 +521,8 @@
 }
 
 .home-page .hp-gems {
-  background: var(--g,#f3cdd3);
-  transition: background .8s;
+  /* A soft light in the stone's own color, over the theme's black and blue. */
+  background: radial-gradient(circle at 27% 50%,color-mix(in srgb,var(--g,#f3cdd3) 34%,transparent),transparent 42%),var(--glow-band);
   overflow: hidden;
 }
 
@@ -549,7 +565,7 @@
 .home-page .hp-gems p {
   margin: 18px 0 28px;
   max-width: 46ch;
-  color: #2c3340;
+  color: var(--ink);
 }
 
 .home-page .hp-pick {
@@ -583,11 +599,11 @@
 }
 
 .home-page .hp-pick [aria-pressed=true] span {
-  border-color: var(--navy);
+  border-color: var(--gold);
 }
 
 .home-page .hp-visit {
-  background: var(--wine);
+  background: var(--glow-band);
   color: #fff;
   overflow: hidden;
   text-align: center;
@@ -794,16 +810,14 @@
     font-size: 17px;
   }
   .home-page .hp-tabs {
-    left: 0;
-    right: 0;
-    bottom: 0;
     justify-content: center;
     gap: 0;
-    padding-inline: 0;
+    padding: 30px 0 4px;
+    letter-spacing: .05em;
   }
   .home-page .hp-tabs button {
     padding: 0 9px;
-    font-size: 16px;
+    font-size: 12px;
   }
   .home-page .hp-tabs [data-i]::after {
     left: 9px;
@@ -854,7 +868,7 @@
 }
 
 /* Banners saved in the admin page */
-.home-page .hp-custom { background: #050506; color: #fff; }
+.home-page .hp-custom { background: #000000; color: #fff; }
 .home-page .hp-custom > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .home-page .hp-custom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72), transparent 70%); }
 @media (max-width: 760px) { .home-page .hp-custom::after { background: linear-gradient(0deg, rgba(0,0,0,.85), transparent 75%); } }
