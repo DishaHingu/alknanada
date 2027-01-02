@@ -31,7 +31,7 @@ function sessionSignature(expiresAt, password) {
 
 function hasAdminSession(req) {
   const password = process.env.ADMIN_PASSWORD;
-  if (!password || password.length < 16) return false;
+  if (!password || password.length < 6) return false;
   const cookie = (req.headers.cookie || "").split(";").map((part) => part.trim())
     .find((part) => part.startsWith(cookieName + "="));
   if (!cookie) return false;
@@ -97,8 +97,8 @@ function toBanner(document) {
 
 router.post("/admin/login", loginLimiter, (req, res) => {
   const configuredPassword = process.env.ADMIN_PASSWORD;
-  if (!configuredPassword || configuredPassword.length < 16) {
-    return res.status(503).json({ error: "Admin login is not configured. Set ADMIN_PASSWORD to at least 16 characters." });
+  if (!configuredPassword || configuredPassword.length < 6) {
+    return res.status(503).json({ error: "Admin login is not configured. Set ADMIN_PASSWORD to at least 6 characters." });
   }
 
   const submittedPassword = typeof req.body?.password === "string" ? req.body.password : "";
