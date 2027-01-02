@@ -445,9 +445,18 @@
   margin: 8px 0 20px;
 }
 
+.home-page .hp-twin .hp-btn {
+  --fill: #fff;
+  --on: var(--navy);
+}
+
 .home-page .hp-twin a:hover .hp-btn {
-  background: #fff;
-  color: var(--navy);
+  color: var(--on);
+}
+
+.home-page .hp-twin a:hover .hp-btn::before {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 .home-page .hp-new {

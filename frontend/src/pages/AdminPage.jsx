@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Bell, CalendarDays, Gem, Images, LayoutDashboard, LogOut, Menu, MessageSquare, Package, Users, X } from "lucide-react";
+import { Bell, CalendarDays, Eye, EyeOff, Gem, Images, LayoutDashboard, LogOut, Menu, MessageSquare, Package, Users, X } from "lucide-react";
 import "./AdminPage.css";
 import BannerManager from "./BannerManager.jsx";
 import ProductManager from "./ProductManager.jsx";
@@ -11,6 +11,7 @@ export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
   const [summary, setSummary] = useState(null);
@@ -52,6 +53,7 @@ export default function AdminPage() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not sign in.");
       setPassword("");
+      setShowPassword(false);
       setAuthenticated(true);
     } catch (error) {
       setAuthError(error.message);
@@ -82,7 +84,11 @@ export default function AdminPage() {
       <span className="admin-kicker">THE JEWEL BY AJAY</span>
       <h1>Admin sign in</h1>
       <p>Sign in to manage products, inquiries and banners.</p>
-      <label>Admin password<input type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
+      <label htmlFor="admin-password">Admin password</label>
+      <div className="admin-password">
+        <input id="admin-password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" spellCheck={false} value={password} onChange={(event) => setPassword(event.target.value)} required />
+        <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((shown) => !shown)}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+      </div>
       {authError && <p className="banner-message is-error" role="alert">{authError}</p>}
       <button className="outline-button" type="submit" disabled={authBusy}>{authBusy ? "Signing in…" : "Sign in"}</button>
     </form>
